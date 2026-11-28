@@ -1,0 +1,1273 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Invertebrats">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>:root{padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}[hidden]{display:none!important}</style>
+<title>Expedició Invertebrats</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: a field-trip sticker album. Each group keeps the school chart colours
+   (artròpodes verd, mol·luscs blau cel, equinoderms vermell); animals are chunky stickers. */
+:root{
+  --bg:#e6f3ef; --paper:#ffffff; --ink:#1d3533; --muted:#4f6e6a; --line:#b9d8d0; --soft:#d5ebe5;
+  --art:#5fae3a; --art-soft:#dcf1cf; --art-ink:#1d4a0e;
+  --mol:#3fc3d8; --mol-soft:#d3f4fa; --mol-ink:#08485a;
+  --equ:#f25555; --equ-soft:#ffe1dd; --equ-ink:#7a1212;
+  --sen:#a877e0; --sen-soft:#efe3fb; --sen-ink:#4a1f7a;
+  --sun:#ffb22e; --sun-ink:#5a3a00; --sun-soft:#fff1cf;
+  --good:#12906a; --good-soft:#d3f2e5;
+  --oops:#d9740f; --oops-soft:#ffefd8;
+  --terra1:#f6eed6; --terra2:#d9eab9; --mar1:#d4f1fb; --mar2:#a9ddf1; --fons1:#cdeaf3; --fons2:#efe1bd;
+  --shadow:#9fc4bb;
+  --font:ui-rounded,"SF Pro Rounded","Avenir Next",Avenir,"Nunito",system-ui,sans-serif;
+  --r:20px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f2427; --paper:#17353a; --ink:#eaf7f4; --muted:#a9c9c3; --line:#2d5258; --soft:#1f444a;
+    --art-soft:#1f3d17; --art-ink:#c8f0b0; --mol-soft:#0f3b45; --mol-ink:#bff0f8;
+    --equ-soft:#4a1d1d; --equ-ink:#ffd1cc; --sen-soft:#33204a; --sen-ink:#e6d2fb;
+    --sun-soft:#3d2d0c; --sun-ink:#ffe2a6; --good:#4fd3a5; --good-soft:#12372c; --oops:#ffab52; --oops-soft:#3d2a12;
+    --terra1:#2b2f1c; --terra2:#22381f; --mar1:#123845; --mar2:#0e2e3d; --fons1:#14343d; --fons2:#33301f;
+    --shadow:#06171a; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f2427; --paper:#17353a; --ink:#eaf7f4; --muted:#a9c9c3; --line:#2d5258; --soft:#1f444a;
+  --art-soft:#1f3d17; --art-ink:#c8f0b0; --mol-soft:#0f3b45; --mol-ink:#bff0f8;
+  --equ-soft:#4a1d1d; --equ-ink:#ffd1cc; --sen-soft:#33204a; --sen-ink:#e6d2fb;
+  --sun-soft:#3d2d0c; --sun-ink:#ffe2a6; --good:#4fd3a5; --good-soft:#12372c; --oops:#ffab52; --oops-soft:#3d2a12;
+  --terra1:#2b2f1c; --terra2:#22381f; --mar1:#123845; --mar2:#0e2e3d; --fons1:#14343d; --fons2:#33301f;
+  --shadow:#06171a; color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;font-size:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.45 var(--font);touch-action:manipulation;
+  background-image:radial-gradient(var(--line) 1.2px,transparent 1.3px);background-size:26px 26px;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+button{font:inherit;color:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;cursor:pointer}
+:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
+h1,h2,h3,p{margin:0}
+h1{font-size:1.6rem;font-weight:900;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:1.3rem;font-weight:900;text-wrap:balance}
+h3{font-size:1.05rem;font-weight:900}
+.muted{color:var(--muted)}
+.wrap{max-width:62rem;margin-inline:auto;padding-block:14px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.stack{display:flex;flex-direction:column;gap:16px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+
+/* top bar */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:3px solid var(--line)}
+.top .in{max-width:62rem;margin-inline:auto;display:flex;align-items:center;gap:10px;min-height:68px;padding-block:6px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.brand{display:flex;align-items:center;gap:8px;font-weight:900;font-size:1.05rem;flex:1;min-width:0}
+.brand .ico{width:40px;height:40px;flex:none}
+.brand span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:6px 14px;font-weight:900;background:var(--soft);white-space:nowrap}
+.chip.sun{background:var(--sun-soft);color:var(--sun-ink)}
+.icon-btn{min-width:56px;min-height:56px;border-radius:18px;border:3px solid var(--line);background:var(--paper);display:grid;place-items:center;font-size:1.5rem;padding:0 10px}
+.rank-chip{display:none}
+@media (min-width:700px){.rank-chip{display:inline-flex}}
+
+/* buttons */
+.btn{min-height:60px;border-radius:var(--r);border:3px solid var(--ink);background:var(--paper);padding:10px 22px;font-weight:900;font-size:1.05rem;box-shadow:0 5px 0 var(--ink);transition:transform .08s,box-shadow .08s;display:inline-flex;align-items:center;justify-content:center;gap:10px}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.btn.primary{background:var(--sun);color:#3a2600}
+.btn.ghost{border-color:var(--line);box-shadow:0 5px 0 var(--line)}
+.btn[disabled]{opacity:.45}
+
+/* home */
+.hero{border-radius:28px;padding:22px;background:linear-gradient(135deg,var(--art-soft),var(--mol-soft) 55%,var(--equ-soft));border:3px solid var(--line);display:grid;gap:14px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.05}
+.hero .parade{display:flex;gap:6px;flex-wrap:wrap}
+.hero .parade .stk{width:58px;height:58px}
+.rankbox{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.medals{display:flex;gap:6px;flex-wrap:wrap}
+.medal{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:3px solid var(--line);background:var(--paper);position:relative}
+.medal .ico{width:34px;height:34px}
+.medal.m0 .ico{filter:grayscale(1) brightness(.2);opacity:.25}
+.medal.m1{border-color:var(--sun)}
+.medal.m2{border-color:var(--sun);background:radial-gradient(circle at 30% 30%,#fff7d6,var(--sun) 80%);box-shadow:0 0 12px var(--sun)}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:16px}
+.mode{border-radius:24px;border:3px solid var(--ink);background:var(--paper);box-shadow:0 6px 0 var(--ink);padding:16px;display:grid;grid-template-columns:84px 1fr;gap:14px;align-items:center;text-align:left;min-height:116px}
+.mode:active{transform:translateY(4px);box-shadow:0 2px 0 var(--ink)}
+.mode .pic{width:84px;height:84px;border-radius:20px;display:grid;place-items:center;position:relative;overflow:hidden}
+.mode .pic .ico{width:72px;height:72px}
+.mode .pic .emo{font-size:3rem}
+.mode b{display:block;font-size:1.2rem}
+.mode small{display:block;color:var(--muted);font-size:1rem;line-height:1.3}
+.pic.t{background:linear-gradient(var(--terra1),var(--terra2))}
+.pic.m{background:linear-gradient(var(--mar1),var(--mar2))}
+.pic.f{background:linear-gradient(var(--fons1),var(--fons2))}
+.minirow{display:flex;gap:12px;flex-wrap:wrap}
+
+/* stickers / icons */
+.ico{display:block;width:100%;height:100%;overflow:visible}
+.stk{width:100%;height:100%;display:grid;place-items:center;border-radius:22px;background:var(--paper);border:3px solid var(--paper);box-shadow:0 0 0 3px var(--line),0 5px 0 3px var(--shadow);position:relative}
+.stk .ico{width:86%;height:86%}
+.emo{font-size:2.6rem;line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.stk .emo{font-size:calc(var(--s,90px)*.62)}
+.hab-terra{background:linear-gradient(180deg,var(--terra1) 55%,var(--terra2))}
+.hab-mar{background:linear-gradient(180deg,var(--mar1),var(--mar2))}
+.hab-fons{background:linear-gradient(180deg,var(--fons1) 55%,var(--fons2))}
+.c-art{--gc:var(--art);--gs:var(--art-soft);--gi:var(--art-ink)}
+.c-mol{--gc:var(--mol);--gs:var(--mol-soft);--gi:var(--mol-ink)}
+.c-equ{--gc:var(--equ);--gs:var(--equ-soft);--gi:var(--equ-ink)}
+.c-sen{--gc:var(--sen);--gs:var(--sen-soft);--gi:var(--sen-ink)}
+.gtag{align-self:flex-start;justify-self:start;display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 14px;font-weight:900;background:var(--gc);color:#fff;font-size:1rem;text-shadow:0 1px 0 rgba(0,0,0,.25)}
+.c-mol .gtag,.gtag.c-mol{color:#063a46;text-shadow:none}
+
+/* play */
+.playhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.pips{display:flex;gap:6px;flex:1;min-width:10rem}
+.pip{flex:1;height:14px;border-radius:7px;background:var(--soft);border:2px solid var(--line)}
+.pip.ok{background:var(--good);border-color:var(--good)}
+.pip.ko{background:var(--oops);border-color:var(--oops)}
+.pip.now{background:var(--sun);border-color:var(--sun)}
+.ratxa{font-weight:900;color:var(--sun-ink);background:var(--sun-soft);border-radius:999px;padding:6px 14px;min-height:44px;display:inline-flex;align-items:center;gap:6px}
+.card{background:var(--paper);border:3px solid var(--line);border-radius:26px;padding:20px}
+.qtitle{font-size:1.25rem;font-weight:900;text-wrap:balance}
+.bigani{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center}
+.bigani .stk{--s:150px;width:150px;height:150px}
+.bigani .name{font-size:clamp(1.6rem,4.5vw,2.3rem);font-weight:900;line-height:1.1}
+.opts{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr))}
+.opt{min-height:76px;border-radius:20px;border:3px solid var(--gc,var(--ink));background:var(--gs,var(--paper));box-shadow:0 5px 0 var(--gc,var(--ink));display:flex;align-items:center;gap:12px;padding:8px 14px;font-weight:900;text-align:left;font-size:1.05rem;color:var(--gi,var(--ink))}
+.opt:active{transform:translateY(4px);box-shadow:0 1px 0 var(--gc,var(--ink))}
+.opt .mi{width:58px;height:58px;flex:none;display:grid;place-items:center;border-radius:14px;background:var(--paper)}
+.opt .mi .ico{width:52px;height:52px}
+.opt .mi .emo{font-size:2.2rem}
+.opt.is-ok{outline:5px solid var(--good);outline-offset:2px}
+.opt.is-ko{opacity:.55;filter:saturate(.4)}
+.opt[disabled]{cursor:default}
+.opts.l2{grid-template-columns:repeat(auto-fit,minmax(11.5rem,1fr))}
+.opts.l2 .opt{min-height:68px;font-size:1rem}
+.grp-row{display:grid;gap:10px}
+.grp-row h3{display:flex;align-items:center;gap:8px}
+
+.fb{border-radius:24px;padding:18px 20px;border:3px solid var(--good);background:var(--good-soft);display:grid;gap:12px;animation:pop .28s ease-out}
+.fb.oops{border-color:var(--oops);background:var(--oops-soft)}
+.fb .msg{font-size:1.35rem;font-weight:900}
+.fb .why{font-size:1.05rem}
+.fb .gain{font-weight:900;color:var(--sun-ink)}
+.teach{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.teach .stk{--s:96px;width:96px;height:96px}
+.traits{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.traits li{background:var(--paper);border:2px solid var(--gc,var(--line));border-radius:14px;padding:6px 12px;font-size:1rem;font-weight:800}
+@keyframes pop{from{transform:scale(.96)}to{transform:none}}
+
+/* qui soc */
+.clues{display:grid;gap:10px}
+.clue{display:flex;gap:12px;align-items:center;background:var(--sun-soft);border:3px dashed var(--sun);border-radius:18px;padding:10px 16px;font-weight:900;font-size:1.15rem;animation:pop .3s}
+.clue .n{width:40px;height:40px;border-radius:50%;background:var(--sun);color:#3a2600;display:grid;place-items:center;flex:none}
+.potential{font-weight:900;color:var(--sun-ink)}
+
+/* cert o fals */
+.stmt{font-size:clamp(1.4rem,3.6vw,1.9rem);font-weight:900;line-height:1.25;text-wrap:balance}
+.tf{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tf .opt{justify-content:center;font-size:1.4rem;min-height:96px}
+.tf .yes{--gc:var(--good);--gs:var(--good-soft);--gi:var(--ink)}
+.tf .no{--gc:var(--sen);--gs:var(--sen-soft);--gi:var(--ink)}
+
+/* lab */
+.lab{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:860px){.lab{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}}
+.labview{border-radius:26px;border:3px solid var(--line);aspect-ratio:1/1;width:100%;max-width:min(100%,21rem);justify-self:center;display:grid;place-items:center;padding:10px}
+.compact .bigani .stk{--s:96px;width:96px;height:96px}
+.compact .bigani .name{font-size:1.6rem}
+.labview .ico{width:92%;height:92%}
+.ctrl{display:grid;gap:6px}
+.ctrl > b{font-size:1rem}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{min-height:56px;min-width:64px;border-radius:16px;border:3px solid var(--line);background:var(--paper);font-weight:900;padding:6px 14px}
+.seg button[aria-pressed="true"]{background:var(--art);border-color:var(--art-ink);color:#fff}
+
+/* omple */
+.cards8{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr))}
+.tcard{min-height:84px;border-radius:18px;border:3px solid var(--line);background:var(--paper);box-shadow:0 5px 0 var(--line);padding:10px 14px;font-weight:900;font-size:1.05rem;text-align:left;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;min-width:0}
+.tcard > span:nth-child(2){flex:1;min-width:0}
+.tcard .box{width:34px;height:34px;border-radius:10px;border:3px solid var(--line);flex:none;display:grid;place-items:center;font-size:1.2rem}
+.tcard[aria-pressed="true"]{border-color:var(--gc);background:var(--gs);box-shadow:0 5px 0 var(--gc)}
+.tcard[aria-pressed="true"] .box{background:var(--gc);border-color:var(--gc);color:#fff}
+.tcard.r-ok{border-color:var(--good);background:var(--good-soft)}
+.tcard.r-miss{border-style:dashed;border-color:var(--oops);background:var(--oops-soft)}
+.tcard.r-wrong{border-color:var(--line);background:var(--soft);box-shadow:none}
+.tcard.r-wrong .box{background:var(--paper);border-color:var(--line);color:var(--muted)}
+.tcard .who{flex-basis:100%;font-size:1rem;font-weight:800;color:var(--muted)}
+
+/* explore */
+.groups{display:grid;gap:18px}
+.gbox{border-radius:26px;border:3px solid var(--gc);background:var(--gs);padding:16px;display:grid;gap:12px}
+.gbox > header{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.gbox > header h2{color:var(--gi)}
+.subs{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(10.5rem,1fr))}
+.sub{border-radius:20px;border:3px solid var(--gc);background:var(--paper);box-shadow:0 5px 0 var(--gc);padding:10px;display:grid;gap:6px;justify-items:center;font-weight:900;text-align:center;min-height:150px;position:relative}
+.sub .stk{--s:92px;width:92px;height:92px}
+.sub .badge{position:absolute;top:6px;right:6px}
+.pfacts{margin:0;padding-left:1.2em;display:grid;gap:4px}
+.fitxa{display:grid;gap:18px}
+.fhead{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center}
+.fhead .stk{--s:170px;width:170px;height:170px}
+@media (max-width:560px){.fhead{grid-template-columns:1fr}.bigani{grid-template-columns:1fr}}
+.flist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.flist li{display:flex;gap:12px;align-items:center;background:var(--paper);border:3px solid var(--gc);border-radius:16px;padding:10px 14px;font-weight:800}
+.flist li .tick{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--soft);flex:none;font-size:1rem}
+.flist li.dom .tick{background:var(--sun);color:#3a2600}
+.flist.plus li{border-style:dashed}
+.anis{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(7.5rem,1fr))}
+.ani{display:grid;justify-items:center;gap:6px;font-weight:800;font-size:1rem;line-height:1.2;text-align:center}
+.ani .stk{--s:84px;width:84px;height:84px}
+.ani.lock .stk > *{filter:grayscale(1) brightness(0);opacity:.18}
+.ani.lock .stk::after{content:"?";position:absolute;font-size:2.2rem;font-weight:900;color:var(--muted)}
+.star-a{color:var(--sun-ink);font-weight:900}
+.ani .medal .ico{width:70%;height:70%}
+.note{font-size:1rem;color:var(--muted)}
+
+/* end */
+.endbig{text-align:center;display:grid;gap:10px;justify-items:center}
+.endbig .num{font-size:4rem;font-weight:900;color:var(--sun-ink);line-height:1}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:20}
+.confetti span{position:absolute;top:-60px;font-size:2.2rem;animation:fall 2.4s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+@media (prefers-reduced-motion:reduce){.confetti{display:none}.fb,.clue{animation:none}}
+
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(10,30,30,.45);display:grid;place-items:center;z-index:30;padding:20px}
+.modal .card{max-width:30rem;display:grid;gap:16px}
+.gal{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(9rem,1fr))}
+.gal .ani .stk{--s:120px;width:120px;height:120px}
+.toggle{display:flex;align-items:center;justify-content:space-between;gap:12px}
+</style>
+
+<div class="top"><div class="in">
+  <button class="icon-btn" id="b-home" aria-label="Inici">🏠</button>
+  <div class="brand" id="brand"></div>
+  <span class="chip rank-chip" id="t-rank"></span>
+  <span class="chip sun" id="t-stars" aria-label="Estrelles"></span>
+  <button class="icon-btn" id="b-set" aria-label="Ajustos">⚙️</button>
+</div></div>
+
+<main class="wrap">
+  <section id="home" class="stack" aria-label="Inici"></section>
+  <section id="explora" class="stack" hidden aria-label="Explora"></section>
+  <section id="fitxa" class="stack" hidden aria-label="Fitxa"></section>
+  <section id="tria" class="stack" hidden aria-label="Tria el nivell"></section>
+  <section id="play" class="stack" hidden aria-label="Ronda"></section>
+  <section id="end" class="stack" hidden aria-label="Final de ronda"></section>
+  <section id="album" class="stack" hidden aria-label="Àlbum"></section>
+  <section id="ajustos" class="stack" hidden aria-label="Ajustos"></section>
+  <section id="galeria" class="stack" hidden aria-label="Galeria"></section>
+</main>
+<div id="modal" class="modal" hidden></div>
+<div id="confetti" class="confetti" aria-hidden="true"></div>
+
+<script>
+/*LOGIC-START*/
+(function(root){
+'use strict';
+var KEY='invertebrats-v1';
+var ROUND=8;
+var PARES=['artropodes','molluscs','equinoderms'];
+var SG=['aracnids','miriapodes','crustacis','insectes','bivalves','gasteropodes','cefalopodes','estrelles','erissons','cogombres','ofiures','clavellines'];
+var ART4=['aracnids','miriapodes','crustacis','insectes'];
+var MOL3=['bivalves','gasteropodes','cefalopodes'];
+var EQU5=['estrelles','erissons','cogombres','ofiures','clavellines'];
+function grp(nom,art,de,un,pare,color,hab){return {nom:nom,art:art,de:de,un:un,pare:pare,color:color,hab:hab};}
+var G={
+  artropodes:grp('Artròpodes','Els artròpodes','dels artròpodes','un artròpode',null,'art','terra'),
+  molluscs:grp('Mol·luscs','Els mol·luscs','dels mol·luscs','un mol·lusc',null,'mol','mar'),
+  equinoderms:grp('Equinoderms','Els equinoderms','dels equinoderms','un equinoderm',null,'equ','fons'),
+  sense:grp('Sense protecció','Els invertebrats sense protecció','dels invertebrats sense protecció','un invertebrat sense protecció',null,'sen','mar'),
+  aracnids:grp('Aràcnids','Els aràcnids','dels aràcnids','un aràcnid','artropodes','art','terra'),
+  miriapodes:grp('Miriàpodes','Els miriàpodes','dels miriàpodes','un miriàpode','artropodes','art','terra'),
+  crustacis:grp('Crustacis','Els crustacis','dels crustacis','un crustaci','artropodes','art','mar'),
+  insectes:grp('Insectes','Els insectes','dels insectes','un insecte','artropodes','art','terra'),
+  bivalves:grp('Bivalves','Els bivalves','dels bivalves','un bivalve','molluscs','mol','fons'),
+  gasteropodes:grp('Gasteròpodes','Els gasteròpodes','dels gasteròpodes','un gasteròpode','molluscs','mol','terra'),
+  cefalopodes:grp('Cefalòpodes','Els cefalòpodes','dels cefalòpodes','un cefalòpode','molluscs','mol','mar'),
+  estrelles:grp('Estrelles de mar','Les estrelles de mar','de les estrelles de mar','una estrella de mar','equinoderms','equ','fons'),
+  erissons:grp('Eriçons de mar','Els eriçons de mar','dels eriçons de mar','un eriçó de mar','equinoderms','equ','fons'),
+  cogombres:grp('Cogombres de mar','Els cogombres de mar','dels cogombres de mar','un cogombre de mar','equinoderms','equ','fons'),
+  ofiures:grp('Ofiures','Les ofiures','de les ofiures','una ofiura','equinoderms','equ','fons'),
+  clavellines:grp('Clavellines de mar','Les clavellines de mar','de les clavellines de mar','una clavellina de mar','equinoderms','equ','fons')
+};
+G.artropodes.fills=ART4; G.molluscs.fills=MOL3; G.equinoderms.fills=EQU5; G.sense.fills=[];
+var NOTES={
+  ofiures:"A l'esquema de classe hi posa «Ofiliudes». El nom correcte és «ofiures».",
+  erissons:"A l'esquema hi posa «peus embolacrals». La paraula correcta és «ambulacrals».",
+  gasteropodes:"L'esquema en diu «antenes» i el quadre, «tentacles»: és el mateix."
+};
+var ALLX=SG.slice();
+function menys(a,b){return a.filter(function(v){return b.indexOf(v)<0;});}
+
+/* ---------- FETS (característiques) ----------
+   g: grups on és cert (segons els materials). x: grups on no és clarament fals
+   (mai s'usen com a distractor ni per fer una frase falsa). fulles: fulles de l'esquema. */
+var FETS=[
+ // ARTRÒPODES · nucli (esquema)
+ {id:'dues-parts',sg:'aracnids',n:'N',fulles:['aracnids','crustacis'],curt:'Cos dividit en dues parts',pred:'tenen el cos dividit en dues parts',g:['aracnids','crustacis'],alt:['tenen el cos dividit en tres parts'],font:'Esquema'},
+ {id:'sense-antenes',sg:'aracnids',n:'N',fulles:['aracnids'],curt:'Sense antenes',pred:'no tenen antenes',g:['aracnids'],x:['gasteropodes','bivalves','cefalopodes'].concat(EQU5),font:'Esquema'},
+ {id:'vuit-potes',sg:'aracnids',n:'N',fulles:['aracnids'],curt:'8 potes',pred:'tenen 8 potes',g:['aracnids'],x:['cefalopodes'],alt:['tenen 6 potes','tenen 10 potes'],font:'Esquema'},
+ {id:'terrestres',sg:'aracnids',n:'N',fulles:['aracnids','miriapodes','insectes'],curt:'Terrestres',pred:'són terrestres',g:['aracnids','miriapodes','insectes'],x:['crustacis','gasteropodes'],font:'Esquema'},
+ {id:'cap-petit',sg:'miriapodes',n:'N',fulles:['miriapodes'],curt:'Cap petit amb dues antenes',pred:'tenen el cap petit amb dues antenes',g:['miriapodes'],x:['insectes'],alt:['tenen el cap petit amb quatre antenes'],font:'Esquema'},
+ {id:'cos-segments',sg:'miriapodes',n:'N',fulles:['miriapodes'],curt:'Cos allargat dividit per segments',pred:'tenen el cos allargat i dividit per segments',g:['miriapodes'],x:['insectes','crustacis','cogombres'],font:'Esquema'},
+ {id:'potes-segments',sg:'miriapodes',n:'N',fulles:['miriapodes'],curt:'Dels segments surten les potes',pred:'tenen potes que surten dels segments del cos',g:['miriapodes'],x:['aracnids','crustacis','insectes'],nomesCert:true,font:'Esquema'},
+ {id:'antenes-10-potes',sg:'crustacis',n:'N',fulles:['crustacis'],curt:'4 antenes i 10 potes',pred:'tenen 4 antenes i 10 potes',g:['crustacis'],alt:['tenen 2 antenes i 10 potes','tenen 4 antenes i 8 potes'],font:'Esquema'},
+ {id:'pinces',sg:'crustacis',n:'N',fulles:['crustacis'],curt:'2 potes més grans en forma de pinça',pred:'tenen 2 potes més grans en forma de pinça',g:['crustacis'],x:['aracnids'],font:'Esquema i quadre'},
+ {id:'marins',sg:'crustacis',n:'N',fulles:['crustacis'],curt:'Marins, la majoria',pred:'La majoria {de} són marins',g:['crustacis'],x:MOL3.concat(EQU5),font:'Esquema'},
+ {id:'tres-parts',sg:'insectes',n:'N',fulles:['insectes'],curt:'3 parts: cap, tòrax i abdomen',pred:'tenen 3 parts: cap, tòrax i abdomen',g:['insectes'],alt:['tenen 2 parts: cap i abdomen'],font:'Esquema'},
+ {id:'antenes-6-potes',sg:'insectes',n:'N',fulles:['insectes'],curt:'2 antenes i 6 potes',pred:'tenen 2 antenes i 6 potes',g:['insectes'],alt:['tenen 4 antenes i 6 potes','tenen 2 antenes i 8 potes'],font:'Esquema'},
+ {id:'volen',sg:'insectes',n:'N',fulles:['insectes'],curt:'Únics invertebrats que poden volar',pred:'són els únics invertebrats que poden volar',g:['insectes'],font:'Esquema'},
+ // MOL·LUSCS · nucli
+ {id:'dues-petxines',sg:'bivalves',n:'N',fulles:['bivalves'],curt:'Dues petxines',pred:'tenen dues petxines',g:['bivalves'],alt:['tenen una sola petxina'],fals:[{frase:'Els bivalves tenen una closca i els gasteròpodes en tenen dues.',corr:'Els bivalves tenen dues closques i els gasteròpodes en tenen una.'}],font:'Esquema; llibre p. 33'},
+ {id:'valves',sg:'bivalves',n:'N',fulles:['bivalves'],curt:'Valves articulades',pred:'tenen les valves articulades',g:['bivalves'],font:'Esquema'},
+ {id:'massa-visceral',sg:'bivalves',n:'N',fulles:['bivalves','gasteropodes'],curt:'Massa visceral',pred:'tenen massa visceral',g:['bivalves','gasteropodes'],x:['cefalopodes'],nomesCert:true,font:'Esquema'},
+ {id:'sense-cap',sg:'bivalves',n:'N',fulles:['bivalves'],curt:'Sense cap definit',pred:'no tenen el cap definit',g:['bivalves'],x:EQU5,font:'Esquema'},
+ {id:'cap-desenvolupat',sg:'gasteropodes',n:'N',fulles:['gasteropodes','cefalopodes'],curt:'Cap desenvolupat',pred:'tenen el cap desenvolupat',g:['gasteropodes','cefalopodes'],x:ART4,font:'Esquema'},
+ {id:'quatre-tentacles',sg:'gasteropodes',n:'N',fulles:['gasteropodes'],curt:'4 tentacles (antenes): 2 tàctils i 2 pels ulls',pred:'tenen 4 tentacles (antenes): 2 tàctils i 2 pels ulls',g:['gasteropodes'],x:['crustacis'],font:'Esquema i quadre'},
+ {id:'conquilla-externa',sg:'gasteropodes',n:'N',fulles:['gasteropodes'],curt:'1 conquilla externa',pred:'tenen 1 conquilla externa',g:['gasteropodes'],x:['cefalopodes','bivalves'],font:'Esquema'},
+ {id:'conquilla-interna',sg:'cefalopodes',n:'N',fulles:['cefalopodes'],curt:'Conquilla interna',pred:'tenen la conquilla interna',g:['cefalopodes'],x:EQU5,font:'Esquema'},
+ {id:'ventoses',sg:'cefalopodes',n:'N',fulles:['cefalopodes'],curt:'Tentacles amb ventoses',pred:'tenen tentacles amb ventoses',g:['cefalopodes'],alt:['tenen tentacles amb ganxos'],font:'Esquema; llibre p. 33'},
+ {id:'pop-sense-conquilla',sg:'cefalopodes',n:'N',fulles:['cefalopodes'],curt:'El pop no té conquilla',frase:'El pop no té conquilla.',g:['cefalopodes'],x:ALLX,revela:true,fals:[{frase:'El pop té una conquilla externa.',corr:'El pop no té conquilla.'}],font:'Esquema'},
+ // EQUINODERMS · nucli
+ {id:'no-plantes',sg:'estrelles',n:'N',fulles:['estrelles'],curt:'Les estrelles no són plantes',frase:'Les estrelles de mar no són plantes.',g:['estrelles'],x:ALLX,revela:true,fals:[{frase:'Les estrelles de mar són plantes.',corr:'Les estrelles de mar no són plantes: són animals.'}],font:'Esquema'},
+ {id:'no-cap',sg:'estrelles',n:'N',fulles:['estrelles'],curt:'No tenen cap',pred:'no tenen cap',g:['estrelles'],x:['bivalves','erissons','cogombres','ofiures','clavellines','aracnids','crustacis'],font:'Esquema'},
+ {id:'cinc-bracos',sg:'estrelles',n:'N',fulles:['estrelles'],curt:'Tenen 5 braços',pred:'tenen 5 braços',g:['estrelles'],x:['ofiures','clavellines'],alt:['tenen 4 braços','tenen 6 braços'],font:'Esquema'},
+ {id:'esquelet-intern',sg:'estrelles',n:'N',fulles:['estrelles','erissons'],curt:'Esquelet intern',pred:'tenen un esquelet intern',g:['estrelles','erissons'],x:['cogombres','ofiures','clavellines','cefalopodes'],font:'Esquema'},
+ {id:'peus-ambulacrals',sg:'erissons',n:'N',fulles:['erissons'],curt:'Peus ambulacrals',pred:'tenen peus ambulacrals',g:['erissons'],x:['estrelles','cogombres','ofiures','clavellines'],font:'Esquema; llibre p. 39'},
+ {id:'espines',sg:'erissons',n:'N',fulles:['erissons'],curt:'Espines mòbils',pred:'tenen espines mòbils',g:['erissons'],x:['estrelles','ofiures'],font:'Esquema'},
+ {id:'pel-fons',sg:'erissons',n:'N',fulles:['erissons'],curt:'Es desplacen pel fons',pred:'es desplacen pel fons del mar',g:['erissons'],x:['estrelles','cogombres','ofiures','crustacis','bivalves','gasteropodes','cefalopodes'],font:'Esquema'},
+ {id:'cos-allargat',sg:'cogombres',n:'N',fulles:['cogombres'],curt:'Cos allargat',pred:'tenen el cos allargat',g:['cogombres'],x:['miriapodes','gasteropodes','cefalopodes','ofiures','crustacis','insectes','bivalves'],font:'Esquema'},
+ {id:'fons-sorrencs',sg:'cogombres',n:'N',fulles:['cogombres'],curt:'Viuen en fons sorrencs',pred:'viuen en fons sorrencs',g:['cogombres'],x:['bivalves','estrelles','erissons','crustacis','gasteropodes','ofiures','cefalopodes','clavellines'],font:'Esquema'},
+ {id:'semblen-estrelles',sg:'ofiures',n:'N',fulles:['ofiures'],curt:"S'assemblen a les estrelles",pred:"s'assemblen a les estrelles de mar",g:['ofiures'],x:['estrelles','clavellines','erissons','cogombres'],font:'Esquema'},
+ {id:'bracos-llargs',sg:'ofiures',n:'N',fulles:['ofiures'],curt:'Braços llargs i flexibles',pred:'tenen braços llargs i flexibles',g:['ofiures'],x:['cefalopodes','clavellines','estrelles'],font:'Esquema'},
+ {id:'bracos-ramificats',sg:'clavellines',n:'N',fulles:['clavellines'],curt:'Braços ramificats',pred:'tenen braços ramificats',g:['clavellines'],x:['ofiures'],font:'Esquema'},
+ {id:'fixes',sg:'clavellines',n:'N',fulles:['clavellines'],curt:'Viuen fixes al fons marí',pred:'viuen {fix} al fons marí',g:['clavellines'],x:['bivalves','crustacis'],font:'Esquema'},
+ // AMPLIACIÓ · grans grups (quadre i llibre)
+ {id:'mes-nombros',sg:'artropodes',n:'A',collectiu:true,curt:'El grup més nombrós que existeix',pred:"són el grup d'animals més nombrós que existeix",g:['artropodes'],font:'Quadre; llibre p. 44'},
+ {id:'armadura',sg:'artropodes',n:'A',curt:'Coberta dura de peces, com una armadura',pred:'tenen una coberta dura feta de peces, com una armadura',g:['artropodes'],x:['molluscs','equinoderms'],nomesCert:true,font:'Quadre; llibre p. 43'},
+ {id:'potes-articulades',sg:'artropodes',n:'A',curt:'Potes articulades',pred:'tenen potes articulades',g:['artropodes'],font:'Quadre'},
+ {id:'ovipars',sg:'artropodes',n:'A',curt:"Ovípars: les cries neixen d'un ou",pred:"són ovípars: les cries neixen d'un ou",g:['artropodes','molluscs'],x:['equinoderms'],font:'Llibre p. 35 i 44'},
+ {id:'cos-tou',sg:'molluscs',n:'A',curt:'Cos tou',pred:'tenen el cos tou',g:['molluscs'],x:['equinoderms'],alt:['tenen el cos molt dur'],font:'Llibre p. 33'},
+ {id:'diferents',sg:'molluscs',n:'A',collectiu:true,curt:'Són molt diferents entre si',pred:'són molt diferents entre si',g:['molluscs'],x:['artropodes','equinoderms'],alt:["s'assemblen molt entre si"],font:'Llibre p. 33'},
+ {id:'molts-conquilla',sg:'molluscs',n:'A',collectiu:true,curt:'Molts tenen conquilla',frase:'Molts mol·luscs tenen conquilla.',g:['molluscs'],x:['artropodes','equinoderms'],revela:true,font:'Llibre p. 38'},
+ {id:'cinc-parts',sg:'equinoderms',n:'A',curt:'El cos es pot dividir en 5 parts iguals',pred:'El cos {de} es pot dividir en cinc parts iguals',g:['equinoderms'],font:'Llibre p. 39'},
+ {id:'peus-amb-eq',sg:'equinoderms',n:'A',curt:'Es desplacen amb peus ambulacrals',pred:'es desplacen gràcies als peus ambulacrals',g:['equinoderms'],font:'Llibre p. 39'},
+ {id:'coberta-interior',sg:'equinoderms',n:'A',curt:"Coberta dura a l'interior",pred:"tenen una coberta dura a l'interior del cos",g:['equinoderms'],x:['molluscs'],font:'Llibre p. 40'},
+ // AMPLIACIÓ · subgrups
+ {id:'cefalotorax',sg:'aracnids',n:'A',curt:'Cefalotòrax i abdomen',pred:'tenen el cos dividit en cefalotòrax i abdomen',g:['aracnids'],x:['crustacis'],font:'Llibre p. 45'},
+ {id:'quatre-parells',sg:'aracnids',n:'A',curt:'8 potes = 4 parells de potes',pred:'tenen 4 parells de potes',g:['aracnids'],x:['cefalopodes'],alt:['tenen 3 parells de potes'],font:'Llibre p. 45'},
+ {id:'apendixs',sg:'aracnids',n:'A',curt:'4 apèndixs: 2 per menjar i 2 per percebre',pred:'tenen 4 apèndixs: 2 per menjar i 2 per percebre',g:['aracnids'],x:ART4,nomesCert:true,font:'Quadre'},
+ {id:'ales',sg:'insectes',n:'A',curt:'Poden tenir 0, 2 o 4 ales',pred:'poden tenir 0, 2 o 4 ales',g:['insectes'],font:'Quadre; llibre p. 49'},
+ {id:'mes-abundants',sg:'insectes',n:'A',curt:'Els artròpodes més abundants',pred:'són els artròpodes més abundants',g:['insectes'],font:'Quadre; llibre p. 49'},
+ {id:'peu-excavar',sg:'bivalves',n:'A',curt:'Peu per excavar i desplaçar-se',pred:'tenen un peu per excavar i desplaçar-se',g:['bivalves'],x:['gasteropodes','cefalopodes'],nomesCert:true,font:'Quadre'},
+ {id:'peu-voluminos',sg:'gasteropodes',n:'A',curt:'Peu voluminós per desplaçar-se',pred:'tenen un peu voluminós per desplaçar-se',g:['gasteropodes'],x:['bivalves','cefalopodes'],nomesCert:true,font:'Quadre'},
+ {id:'llimac',sg:'gasteropodes',n:'A',curt:'El llimac no té conquilla',frase:'El llimac no té conquilla.',g:['gasteropodes'],x:ALLX,revela:true,fals:[{frase:'El llimac té una conquilla externa.',corr:'El llimac no té conquilla.'}],font:'Quadre'},
+ {id:'nautil-conquilla',sg:'cefalopodes',n:'A',curt:'El nàutil té conquilla externa en espiral',frase:'El nàutil té una conquilla externa enrotllada en espiral.',g:['cefalopodes'],x:ALLX,revela:true,fals:[{frase:'El nàutil no té conquilla.',corr:'El nàutil té una conquilla externa enrotllada en espiral.'}],font:'Quadre; llibre p. 36'},
+ {id:'nautil-tentacles',sg:'cefalopodes',n:'A',curt:'El nàutil té tentacles sense ventoses',frase:'El nàutil té molts tentacles sense ventoses.',g:['cefalopodes'],x:ALLX,revela:true,font:'Llibre p. 36'},
+ {id:'plaques',sg:'estrelles',n:'A',curt:'Esquelet de plaques dures',pred:'tenen un esquelet format per plaques dures',g:['estrelles'],x:EQU5,nomesCert:true,font:'Quadre'},
+ {id:'peus-allarguen',sg:'estrelles',n:'A',curt:"Peus que s'allarguen per menjar i moure's",pred:"tenen peus que s'allarguen per menjar i desplaçar-se",g:['estrelles'],x:EQU5,nomesCert:true,font:'Quadre'},
+ {id:'repro-sexual',sg:'estrelles',n:'A',curt:'Reproducció sexual: femella, mascle i ous',frase:'En la reproducció sexual, la femella pon ous.',g:['estrelles'],x:ALLX,revela:true,fals:[{frase:'En la reproducció sexual intervé una sola estrella.',corr:'Hi intervenen dues estrelles: una femella i un mascle.'}],font:'Llibre p. 41'},
+ {id:'repro-asexual',sg:'estrelles',n:'A',curt:'Reproducció asexual: es divideix i es regenera',frase:"En la reproducció asexual, l'estrella es divideix i cada part es regenera.",g:['estrelles'],x:ALLX,revela:true,fals:[{frase:'En la reproducció asexual intervenen una femella i un mascle.',corr:'Hi intervé una sola estrella, que es divideix en dues parts.'}],font:'Llibre p. 41'}
+];
+var FET={}; FETS.forEach(function(f){f.x=f.x||[];f.alt=f.alt||[];f.fals=f.fals||[];f.fulles=f.fulles||[];FET[f.id]=f;});
+var EXCLOS=['Eviten les zon'+'es de costa']; // frase del quadre que no surt al joc
+
+/* ---------- ANIMALS ---------- [id, nom, nom amb article, grup, icona, nivell] */
+var ANIMALS=[
+ ['aranya','Aranya',"l'aranya",'aracnids','🕷️','N'],['escorpi','Escorpí',"l'escorpí",'aracnids','🦂','N'],
+ ['tarantula','Taràntula','la taràntula','aracnids','svg','N'],['paparra','Paparra','la paparra','aracnids','svg','N'],
+ ['milpeus','Milpeus','el milpeus','miriapodes','svg','N'],['centcames','Centcames','el centcames','miriapodes','svg','N'],['escolopendra','Escolopendra',"l'escolopendra",'miriapodes','svg','N'],
+ ['cranc','Cranc','el cranc','crustacis','🦀','N'],['gamba','Gamba','la gamba','crustacis','🦐','N'],['llagosti','Llagostí','el llagostí','crustacis','svg','N'],
+ ['llamantol','Llamàntol','el llamàntol','crustacis','🦞','N'],['cigala','Cigala','la cigala','crustacis','svg','N'],['crancriu','Cranc de riu','el cranc de riu','crustacis','svg','N'],
+ ['percebe','Percebe','el percebe','crustacis','svg','A'],['porquet','Porquet de Sant Antoni','el porquet de Sant Antoni','crustacis','svg','A'],
+ ['abella','Abella',"l'abella",'insectes','🐝','N'],['saltamarti','Saltamartí','el saltamartí','insectes','🦗','N'],['vespa','Vespa','la vespa','insectes','svg','N'],
+ ['mosca','Mosca','la mosca','insectes','🪰','N'],['mosquit','Mosquit','el mosquit','insectes','🦟','N'],['pregadeu','Pregadéu','el pregadéu','insectes','svg','N'],
+ ['papallona','Papallona','la papallona','insectes','🦋','N'],['formiga','Formiga','la formiga','insectes','🐜','N'],['marieta','Marieta','la marieta','insectes','🐞','N'],
+ ['libellula','Libèl·lula','la libèl·lula','insectes','svg','N'],['escarabat','Escarabat',"l'escarabat",'insectes','🪲','N'],
+ ['musclo','Musclo','el musclo','bivalves','svg','N'],['cloissa','Cloïssa','la cloïssa','bivalves','svg','N'],['ostra','Ostra',"l'ostra",'bivalves','🦪','N'],
+ ['rossellona','Rossellona','la rossellona','bivalves','svg','N'],['navalla','Navalla','la navalla','bivalves','svg','N'],['petxina','Petxina','la petxina','bivalves','svg','N'],
+ ['cargol','Cargol','el cargol','gasteropodes','🐌','N'],['llimac','Llimac','el llimac','gasteropodes','svg','N'],['cargoli','Cargolí','el cargolí','gasteropodes','svg','N'],['llimacmari','Llimac marí','el llimac marí','gasteropodes','svg','N'],
+ ['pop','Pop','el pop','cefalopodes','🐙','N'],['calamar','Calamar','el calamar','cefalopodes','🦑','N'],['sipia','Sípia','la sípia','cefalopodes','svg','N'],
+ ['nautil','Nàutil','el nàutil','cefalopodes','svg','N'],['calamargegant','Calamar gegant','el calamar gegant','cefalopodes','🦑','N'],
+ ['estrella','Estrella de mar',"l'estrella de mar",'estrelles','svg','N'],['erico','Eriçó de mar',"l'eriçó de mar",'erissons','svg','N'],
+ ['cogombre','Cogombre de mar','el cogombre de mar','cogombres','svg','N'],['ofiura','Ofiura',"l'ofiura",'ofiures','svg','N'],['clavellina','Clavellina de mar','la clavellina de mar','clavellines','svg','N'],
+ ['medusa','Medusa','la medusa','sense','🪼','N'],['anemone','Anemone',"l'anemone",'sense','svg','N'],['corall','Corall','el corall','sense','🪸','N'],
+ ['esponja','Esponja',"l'esponja",'sense','svg','N'],['cuc','Cuc de terra','el cuc de terra','sense','🪱','N']
+].map(function(a){return {id:a[0],nom:a[1],amb:a[2],sg:a[3],ico:a[4],n:a[5]};});
+var EXCEP={
+  porquet:{nota:'És un crustaci de terra. Té el cos fet de plaques dures, com una armadura.',hab:'terra',font:'Llibre p. 43'},
+  percebe:{nota:'És un crustaci que viu enganxat a les roques del mar.',font:'Llibre p. 48'},
+  nautil:{nota:'És un cefalòpode especial: conquilla externa i tentacles sense ventoses.',font:'Llibre p. 36'},
+  llimac:{nota:'És un gasteròpode, però no té conquilla.',hab:'terra',font:'Quadre'},
+  llimacmari:{nota:'És un gasteròpode del mar sense conquilla.',hab:'mar',font:'Llibre p. 35'}
+};
+ANIMALS.forEach(function(a){var e=EXCEP[a.id]; if(e){a.nota=e.nota; if(e.hab) a.hab=e.hab;}});
+var ANI={}; ANIMALS.forEach(function(a){ANI[a.id]=a;});
+function pareDe(g){return G[g].pare||g;}
+
+/* ---------- veritat ---------- */
+function esCert(f,g){
+  if(f.g.indexOf(g)>=0) return true;
+  var p=G[g].pare; return !!(p && f.g.indexOf(p)>=0);
+}
+function noClarFals(f,g){
+  if(esCert(f,g)) return true;
+  if(f.x.indexOf(g)>=0) return true;
+  var p=G[g].pare; if(p && f.x.indexOf(p)>=0) return true;
+  var fills=G[g].fills||[];
+  return fills.some(function(c){return f.g.indexOf(c)>=0||f.x.indexOf(c)>=0;});
+}
+function clarFals(f,g){return !noClarFals(f,g);}
+function esPare(g){return PARES.indexOf(g)>=0;}
+function frase(g,pred){
+  var p=pred.replace('{fix}',/^Les /.test(G[g].art)?'fixes':'fixos');
+  var s=/\{(de|art)\}/.test(p) ? p.replace('{de}',G[g].de).replace('{art}',G[g].art) : G[g].art+' '+p;
+  return s.charAt(0).toUpperCase()+s.slice(1)+'.';
+}
+function textCert(f){
+  if(f.frase) return f.frase;
+  return frase(f.g[0],f.pred);
+}
+function paraules(s){return s.replace(/[.,:;()«»!?]/g,' ').split(/\s+/).filter(Boolean).length;}
+
+/* ---------- estat ---------- */
+function nouEstat(){return {v:1,estrelles:0,fets:{},cromos:{},repas:[],repasAni:[],so:true,rondes:0,millorRatxa:0};}
+function net(o){
+  var s=nouEstat(); if(!o||typeof o!=='object') return s;
+  s.estrelles=Math.max(0,Math.floor(Number(o.estrelles))||0);
+  s.rondes=Math.max(0,Math.floor(Number(o.rondes))||0);
+  s.millorRatxa=Math.max(0,Math.floor(Number(o.millorRatxa))||0);
+  s.so=o.so!==false;
+  if(o.fets&&typeof o.fets==='object') Object.keys(o.fets).forEach(function(k){if(FET[k]){var v=o.fets[k]||{};s.fets[k]={r:Math.max(0,Math.floor(Number(v.r))||0),d:!!v.d};}});
+  if(o.cromos&&typeof o.cromos==='object') Object.keys(o.cromos).forEach(function(k){if(ANI[k]&&o.cromos[k]) s.cromos[k]=true;});
+  if(Array.isArray(o.repas)) s.repas=o.repas.filter(function(k){return FET[k];}).slice(0,30);
+  if(Array.isArray(o.repasAni)) s.repasAni=o.repasAni.filter(function(k){return ANI[k];}).slice(0,30);
+  return s;
+}
+function carrega(storage){
+  try{ if(!storage) return nouEstat(); var raw=storage.getItem(KEY); return raw?net(JSON.parse(raw)):nouEstat(); }
+  catch(e){ return nouEstat(); }
+}
+function desa(storage,s){ try{ if(!storage) return false; storage.setItem(KEY,JSON.stringify(s)); return true; }catch(e){ return false; } }
+function esborra(storage){ try{ if(storage) storage.removeItem(KEY); }catch(e){} return nouEstat(); }
+function dominat(s,id){return !!(s.fets[id]&&s.fets[id].d);}
+function registra(s,id,ok){
+  if(!FET[id]) return;
+  var st=s.fets[id]||(s.fets[id]={r:0,d:false});
+  if(ok){ st.r++; if(st.r>=2) st.d=true; var i=s.repas.indexOf(id); if(i>=0) s.repas.splice(i,1); }
+  else { st.r=0; if(s.repas.indexOf(id)<0) s.repas.push(id); }
+}
+function cromo(s,aid,ok){
+  if(!ANI[aid]) return false;
+  var i=s.repasAni.indexOf(aid);
+  if(ok){ if(i>=0) s.repasAni.splice(i,1); if(!s.cromos[aid]){ s.cromos[aid]=true; return true; } return false; }
+  if(i<0) s.repasAni.push(aid); return false;
+}
+function suma(s,n){ n=Math.max(0,Math.floor(Number(n))||0); s.estrelles+=n; return s.estrelles; }
+function fetsN(sg){return FETS.filter(function(f){return f.n==='N'&&f.fulles.indexOf(sg)>=0;});}
+function fetsA(sg){return FETS.filter(function(f){return f.n==='A'&&f.sg===sg;});}
+function animalsDe(sg){return ANIMALS.filter(function(a){return a.sg===sg;});}
+function medalla(s,sg){
+  if(!fetsN(sg).every(function(f){return dominat(s,f.id);})) return 0;
+  var aOk=fetsA(sg).every(function(f){return dominat(s,f.id);});
+  var cOk=animalsDe(sg).filter(function(a){return a.n==='A';}).every(function(a){return !!s.cromos[a.id];});
+  return (aOk&&cOk)?2:1;
+}
+var RANGS=[[12,'Gran experta','🏆'],[9,'Científica','🔬'],[6,'Naturalista','🌿'],[3,'Exploradora','🧭'],[0,'Curiosa','🔎']];
+function medallesColor(s){return SG.filter(function(g){return medalla(s,g)>=1;}).length;}
+function rang(s){var n=medallesColor(s);for(var i=0;i<RANGS.length;i++) if(n>=RANGS[i][0]) return {nom:RANGS[i][1],ico:RANGS[i][2],n:n,seg:i>0?RANGS[i-1][0]:null};}
+function disponible(s,f){
+  if(f.n==='N') return true;
+  if(esPare(f.sg)) return G[f.sg].fills.some(function(c){return medalla(s,c)>=1;});
+  return medalla(s,f.sg)>=1;
+}
+function aniDisponible(s,a){ return a.n==='N' || (a.sg!=='sense' && medalla(s,a.sg)>=1); }
+
+/* ---------- atzar ---------- */
+function pick(rng,a){return a[Math.floor(rng()*a.length)];}
+function barreja(rng,a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(rng()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function uniq(a){var o=[];a.forEach(function(v){if(o.indexOf(v)<0)o.push(v);});return o;}
+
+/* ---------- generadors ---------- */
+function genCertFals(f,rng){
+  var q={tipus:'certfals',fet:f.id};
+  if(rng()<0.5){
+    var ops=[];
+    if(f.frase){ f.fals.forEach(function(c){ops.push({text:c.frase,corr:c.corr,via:'llibre'});}); }
+    else{
+      var subj=pick(rng,f.g);
+      f.alt.forEach(function(a){ops.push({text:frase(subj,a),corr:frase(subj,f.pred),subj:subj,via:'num'});});
+      f.fals.forEach(function(c){ops.push({text:c.frase,corr:c.corr,via:'llibre'});});
+      if(!f.nomesCert){
+        var nivell=esPare(subj)?PARES:SG;
+        var cands=nivell.filter(function(h){return clarFals(f,h);});
+        var germans=cands.filter(function(h){return G[h].pare===G[subj].pare;});
+        var pool=germans.length?germans:cands;
+        if(pool.length){var h=pick(rng,pool);ops.push({text:frase(h,f.pred),corr:frase(subj,f.pred),subj:h,cert:subj,via:'grup'});}
+      }
+    }
+    if(ops.length){var o=pick(rng,ops);q.cert=false;q.text=o.text;q.correccio=o.corr;q.subj=o.subj||null;q.via=o.via;return q;}
+  }
+  q.cert=true;
+  if(f.frase){q.text=f.frase;q.subj=null;}
+  else{q.subj=pick(rng,f.g);q.text=frase(q.subj,f.pred);}
+  return q;
+}
+function amplitud(f){return SG.filter(function(h){return noClarFals(f,h);}).length;}
+function pistesDe(sg,s){
+  var p=G[sg].pare;
+  var ps=FETS.filter(function(f){
+    if(!disponible(s,f)) return false;
+    if(f.n==='N') return f.fulles.indexOf(sg)>=0;
+    return f.sg===sg||(f.sg===p&&!f.collectiu&&esCert(f,sg));
+  });
+  var parent=ps.filter(function(f){return f.sg===p;});
+  var resta=ps.filter(function(f){return f.sg!==p;});
+  resta.sort(function(a,b){ if(!!a.revela!==!!b.revela) return a.revela?1:-1; return amplitud(b)-amplitud(a); });
+  return parent.slice(0,1).concat(resta).slice(0,5);
+}
+function genQuiSoc(sg,s,rng){
+  var pistes=pistesDe(sg,s);
+  var exclosos=SG.filter(function(h){return h!==sg&&pistes.some(function(f){return clarFals(f,h);});});
+  var germans=barreja(rng,exclosos.filter(function(h){return G[h].pare===G[sg].pare;}));
+  var altres=barreja(rng,exclosos.filter(function(h){return G[h].pare!==G[sg].pare;}));
+  var dist=germans.slice(0,2).concat(altres).concat(germans.slice(2)).slice(0,3);
+  return {tipus:'quisoc',sg:sg,pistes:pistes.map(function(f){return f.id;}),opcions:barreja(rng,[sg].concat(dist))};
+}
+function genOmple(sg,s,rng){
+  var certs=fetsN(sg);
+  var extra=barreja(rng,fetsA(sg).filter(function(f){return disponible(s,f);})).slice(0,2);
+  certs=certs.concat(extra);
+  var textos=certs.map(function(f){return f.curt;});
+  var dist=barreja(rng,FETS.filter(function(f){return f.n==='N'&&!f.revela&&certs.indexOf(f)<0&&clarFals(f,sg);}));
+  var tria=[];
+  dist.forEach(function(f){ if(tria.length<8-certs.length&&textos.indexOf(f.curt)<0){tria.push(f);textos.push(f.curt);} });
+  var cartes=certs.map(function(f){return {fet:f.id,text:f.curt,cert:true};}).concat(tria.map(function(f){return {fet:f.id,text:f.curt,cert:false};}));
+  return {tipus:'omple',sg:sg,cartes:barreja(rng,cartes)};
+}
+function genClassifica(a,nivell,rng){
+  var correcte=nivell===1?pareDe(a.sg):a.sg;
+  var opcions=nivell===1?['artropodes','molluscs','equinoderms','sense']:SG.slice();
+  return {tipus:'classifica',nivell:nivell,animal:a.id,correcte:correcte,opcions:opcions};
+}
+/* laboratori */
+var REQ={
+  insectes:{cos:'3',potes:6,antenes:2,pinces:false},
+  aracnids:{cos:'2',potes:8,antenes:0,ales:0},
+  crustacis:{cos:'2',potes:10,antenes:4,ales:0,pinces:true},
+  miriapodes:{cos:'seg',potes:'moltes',antenes:2,ales:0,pinces:false}
+};
+var REPTES=[
+  {animal:'aranya',sg:'aracnids',extra:{pinces:false},pista:"L'aranya no té pinces."},
+  {animal:'escorpi',sg:'aracnids',extra:{pinces:true},pista:"L'escorpí té 8 potes i, a més, pinces."},
+  {animal:'cranc',sg:'crustacis',extra:{},pista:''},
+  {animal:'gamba',sg:'crustacis',extra:{},pista:''},
+  {animal:'formiga',sg:'insectes',extra:{ales:0},pista:'La formiga és un insecte sense ales.'},
+  {animal:'mosca',sg:'insectes',extra:{ales:2},pista:'La mosca té 2 ales.'},
+  {animal:'abella',sg:'insectes',extra:{ales:4},pista:"L'abella té 4 ales."},
+  {animal:'milpeus',sg:'miriapodes',extra:{},pista:''}
+];
+var TXT={
+  cos:{'3':'cos en 3 parts: cap, tòrax i abdomen','2':'cos dividit en dues parts','seg':'cos allargat dividit per segments'},
+  potes:{6:'6 potes',8:'8 potes',10:'10 potes',moltes:'moltes potes, que surten dels segments'},
+  antenes:{0:'sense antenes',2:'2 antenes',4:'4 antenes'},
+  ales:{0:'sense ales',2:'2 ales',4:'4 ales'},
+  pinces:{'true':'2 potes en forma de pinça','false':'sense pinces'}
+};
+function classLab(c){
+  for(var k in REQ){ var r=REQ[k], ok=true; for(var p in r) if(r[p]!==c[p]) ok=false; if(ok) return k; }
+  return null;
+}
+function faltaLab(c,repte){
+  var r=Object.assign({},REQ[repte.sg],repte.extra), out=[];
+  Object.keys(r).forEach(function(p){ if(r[p]!==c[p]) out.push(TXT[p][String(r[p])]); });
+  return out;
+}
+function repteOk(c,repte){ return faltaLab(c,repte).length===0; }
+
+/* ---------- rondes ---------- */
+function sgsPerFets(ids){
+  var out=[]; ids.forEach(function(id){var f=FET[id]; if(!f) return; (f.n==='N'?f.fulles:(esPare(f.sg)?[]:[f.sg])).forEach(function(g){if(out.indexOf(g)<0)out.push(g);});}); return out;
+}
+function ronda(mode,s,rng,opts){
+  rng=rng||Math.random; opts=opts||{}; var out=[];
+  if(mode==='certfals'){
+    var disp=FETS.filter(function(f){return disponible(s,f);});
+    var rep=s.repas.filter(function(id){return FET[id]&&disponible(s,FET[id]);}).slice(0,ROUND);
+    var nous=barreja(rng,disp.filter(function(f){return rep.indexOf(f.id)<0&&!dominat(s,f.id);}));
+    var vells=barreja(rng,disp.filter(function(f){return rep.indexOf(f.id)<0&&dominat(s,f.id);}));
+    var ids=rep.concat(nous.map(function(f){return f.id;})).concat(vells.map(function(f){return f.id;})).slice(0,ROUND);
+    ids=rep.concat(barreja(rng,ids.slice(rep.length)));
+    return ids.map(function(id){return genCertFals(FET[id],rng);});
+  }
+  if(mode==='quisoc'||mode==='omple'){
+    var prim=sgsPerFets(s.repas).slice(0,ROUND);
+    var resta=barreja(rng,SG.filter(function(g){return prim.indexOf(g)<0;}));
+    resta.sort(function(a,b){return medalla(s,a)-medalla(s,b);});
+    var gs=prim.concat(barreja(rng,resta.slice(0,ROUND-prim.length)));
+    gs=prim.concat(gs.slice(prim.length));
+    return gs.slice(0,ROUND).map(function(g){return mode==='quisoc'?genQuiSoc(g,s,rng):genOmple(g,s,rng);});
+  }
+  if(mode==='classifica'){
+    var nivell=opts.nivell===2?2:1;
+    var pool=ANIMALS.filter(function(a){return aniDisponible(s,a)&&(nivell===1||a.sg!=='sense');});
+    var repA=s.repasAni.filter(function(id){return pool.some(function(a){return a.id===id;});}).slice(0,ROUND);
+    var falten=barreja(rng,pool.filter(function(a){return repA.indexOf(a.id)<0&&!s.cromos[a.id];}));
+    var tenen=barreja(rng,pool.filter(function(a){return repA.indexOf(a.id)<0&&s.cromos[a.id];}));
+    var llista=repA.map(function(id){return ANI[id];}).concat(falten).concat(tenen).slice(0,ROUND);
+    llista=llista.slice(0,repA.length).concat(barreja(rng,llista.slice(repA.length)));
+    return llista.map(function(a){return genClassifica(a,nivell,rng);});
+  }
+  if(mode==='lab'){
+    return barreja(rng,REPTES).map(function(r){return {tipus:'lab',repte:r};});
+  }
+  return out;
+}
+
+/* ---------- ICONES (SVG) ---------- */
+var INK='#2b2420';
+function r1(v){return Math.round(v*10)/10;}
+function at(o){var s='';for(var k in o) s+=' '+k+'="'+o[k]+'"';return s;}
+function P(d,fill,stroke,sw,ex){return '<path d="'+d+'" fill="'+(fill||'none')+'"'+(stroke?' stroke="'+stroke+'" stroke-width="'+(sw||3)+'" stroke-linecap="round" stroke-linejoin="round"':'')+(ex||'')+'/>';}
+function C(cx,cy,r,fill,stroke,sw,ex){return '<circle cx="'+r1(cx)+'" cy="'+r1(cy)+'" r="'+r1(r)+'" fill="'+(fill||'none')+'"'+(stroke?' stroke="'+stroke+'" stroke-width="'+(sw||3)+'"':'')+(ex||'')+'/>';}
+function E(cx,cy,rx,ry,fill,stroke,sw,ex,rot){return '<ellipse cx="'+r1(cx)+'" cy="'+r1(cy)+'" rx="'+r1(rx)+'" ry="'+r1(ry)+'" fill="'+(fill||'none')+'"'+(stroke?' stroke="'+stroke+'" stroke-width="'+(sw||3)+'"':'')+(rot?' transform="rotate('+rot+' '+r1(cx)+' '+r1(cy)+')"':'')+(ex||'')+'/>';}
+function svg(inner,label,vb){return '<svg class="ico" viewBox="'+(vb||'0 0 200 200')+'" role="img" aria-label="'+label+'">'+inner+'</svg>';}
+function M(x,y){return 'M'+r1(x)+' '+r1(y);}
+function Q(cx,cy,x,y){return ' Q'+r1(cx)+' '+r1(cy)+' '+r1(x)+' '+r1(y);}
+function L(x,y){return ' L'+r1(x)+' '+r1(y);}
+function Cu(a,b,c,d,e,f){return ' C'+[a,b,c,d,e,f].map(r1).join(' ');}
+function bez(p0,p1,p2,p3,t){var u=1-t;return u*u*u*p0+3*u*u*t*p1+3*u*t*t*p2+t*t*t*p3;}
+
+function pota(x,y,side,t,len,col,sw){
+  var a=(-48+96*t)*Math.PI/180;
+  var kx=x+side*len*0.55*Math.cos(a), ky=y+len*0.55*Math.sin(a)-9;
+  var fx=x+side*len*Math.cos(a*1.2), fy=y+len*Math.sin(a*1.2)+12;
+  return P(M(x,y)+L(kx,ky)+L(fx,fy),'none',col,sw||5,' data-part="pota"');
+}
+function pinca(x,y,side,col,isPota){
+  var hx=x+side*30, hy=y-40;
+  var s=P(M(x,y)+Q(x+side*26,y-8,hx,hy+10),'none',col,7)
+    +P(M(hx-side*5,hy-8)+Q(hx-side*10,hy-24,hx-side*1,hy-31),'none',col,6)
+    +P(M(hx+side*5,hy-8)+Q(hx+side*12,hy-20,hx+side*6,hy-28),'none',col,5)
+    +E(hx,hy,10,13,col,INK,2.5);
+  return '<g data-part="'+(isPota?'pota':'pinca')+'"'+(isPota?' data-pinca="1"':'')+'>'+s+'</g>';
+}
+function antena(bx,by,side,llarga){
+  return llarga ? P(M(bx,by)+Q(bx+side*12,by-24,bx+side*34,by-36),'none',INK,3,' data-part="antena"')
+                : P(M(bx,by)+Q(bx+side*16,by-10,bx+side*24,by-20),'none',INK,3,' data-part="antena"');
+}
+function artro(o){
+  o=Object.assign({cos:'3',potes:6,antenes:2,ales:0,pinces:false,c1:'#7bc043',c2:'#3f7d1f',cp:null,abd:1,ratlles:false,cua:false,seg:12,gruix:5,label:'artròpode'},o||{});
+  var cp=o.cp||o.c2, legs='', body='', wings='', top='', head={x:100,y:46};
+  var n=o.potes==='moltes'?7:o.potes/2;
+  var y0,y1,w,len,ay;
+  if(o.cos==='seg'){
+    var ns=o.seg, step=Math.min(11.5,136/ns), pairs=o.potes==='moltes'?ns:Math.min(ns,o.potes/2), segs='';
+    for(var i=ns-1;i>=0;i--){
+      var y=46+i*step, x=100+Math.sin(i/2.2)*7, conP=i<pairs;
+      if(conP) legs+=pota(x-6,y,-1,0.55,22,cp,4)+pota(x+6,y,1,0.55,22,cp,4);
+      segs+=C(x,y,9.5,i%2?o.c1:o.c2,INK,2.5,' data-part="segment"'+(conP?' data-potes="1"':''));
+    }
+    body=segs; head={x:100,y:31};
+    top=C(100,31,11,o.c2,INK,3,' data-part="cap"');
+    ay=22;
+    if(o.pinces) legs=pinca(92,34,-1,cp,false)+pinca(108,34,1,cp,false)+legs;
+  } else {
+    if(o.cos==='3'){
+      var thY=80, abRy=30*o.abd, abY=thY+16+abRy;
+      body=E(100,abY,20,abRy,o.c1,INK,3,' data-part="part"');
+      if(o.ratlles) for(var k=1;k<=3;k++) body+=E(100,abY-abRy+k*abRy*0.48,18*Math.sin(Math.PI*(0.2+k*0.2)),3.2,o.c2,'',0);
+      body+=E(100,thY,16,17,o.c2,INK,3,' data-part="part"');
+      top=C(100,48,13,o.c1,INK,3,' data-part="part"');
+      head={x:100,y:48}; y0=72;y1=90;w=13;len=46;ay=37;
+      if(o.ales>=2){wings+=E(66,thY+20,36,12,'rgba(225,242,255,.75)',INK,2,' data-part="ala"',35)+E(134,thY+20,36,12,'rgba(225,242,255,.75)',INK,2,' data-part="ala"',-35);}
+      if(o.ales>=4){wings=E(72,thY+38,28,10,'rgba(225,242,255,.75)',INK,2,' data-part="ala"',55)+E(128,thY+38,28,10,'rgba(225,242,255,.75)',INK,2,' data-part="ala"',-55)+wings;}
+    } else {
+      var fY=74, bRy=34*o.abd, bY=fY+20+bRy;
+      body=E(100,bY,27,bRy,o.c1,INK,3,' data-part="part"');
+      if(o.ratlles||o.cua) for(var j=1;j<=3;j++) body+=P(M(80,bY-bRy+j*bRy*0.5)+Q(100,bY-bRy+j*bRy*0.5+6,120,bY-bRy+j*bRy*0.5),'none',o.c2,3);
+      if(o.cua) body+=P(M(100,bY+bRy-4)+L(82,bY+bRy+18)+Q(100,bY+bRy+26,118,bY+bRy+18)+'Z',o.c2,INK,2.5);
+      body+=E(100,fY,25,25,o.c2,INK,3,' data-part="part"');
+      head={x:100,y:fY-14}; y0=60;y1=90;w=21;len=52;ay=52;
+      if(o.ales>=2){wings+=E(64,fY+22,36,12,'rgba(225,242,255,.75)',INK,2,' data-part="ala"',35)+E(136,fY+22,36,12,'rgba(225,242,255,.75)',INK,2,' data-part="ala"',-35);}
+      if(o.ales>=4){wings=E(70,fY+42,28,10,'rgba(225,242,255,.75)',INK,2,' data-part="ala"',55)+E(130,fY+42,28,10,'rgba(225,242,255,.75)',INK,2,' data-part="ala"',-55)+wings;}
+    }
+    var pn=n, ystart=y0;
+    if(o.pinces){
+      if(o.potes===10){ legs+=pinca(100-w+4,y0,-1,cp,true)+pinca(100+w-4,y0,1,cp,true); pn=n-1; ystart=y0+10; }
+      else { legs+=pinca(100-w+6,y0-6,-1,cp,false)+pinca(100+w-6,y0-6,1,cp,false); ystart=y0+6; }
+    }
+    for(var q=0;q<pn;q++){ var t=pn>1?q/(pn-1):0.5, yy=ystart+(y1-ystart)*t; legs+=pota(100-w,yy,-1,t,len,cp,o.gruix)+pota(100+w,yy,1,t,len,cp,o.gruix); }
+  }
+  var ants='';
+  if(o.antenes===2){ants=antena(95,ay,-1,true)+antena(105,ay,1,true);}
+  if(o.antenes===4){ants=antena(93,ay,-1,true)+antena(107,ay,1,true)+antena(97,ay+2,-1,false)+antena(103,ay+2,1,false);}
+  if(o.ales>0 && o.cos==='seg'){wings=E(70,90,34,12,'rgba(225,242,255,.75)',INK,2,' data-part="ala"',30)+E(130,90,34,12,'rgba(225,242,255,.75)',INK,2,' data-part="ala"',-30)+(o.ales>=4?E(72,110,26,9,'rgba(225,242,255,.75)',INK,2,' data-part="ala"',50)+E(128,110,26,9,'rgba(225,242,255,.75)',INK,2,' data-part="ala"',-50):'');}
+  var eyes=C(head.x-5,head.y-3,2.6,INK)+C(head.x+5,head.y-3,2.6,INK);
+  return svg(legs+body+wings+top+ants+eyes,o.label,'-18 -24 236 236');
+}
+function valva(L,H,up,c1,c2,ribs){
+  var d=up? M(0,0)+Cu(0,-H,L,-H,L,0)+'Z' : M(0,0)+Cu(0,H,L,H,L,0)+'Z';
+  var s=P(d,c1,INK,3);
+  for(var k=1;k<=ribs;k++){ var t=k/(ribs+1), x=bez(0,0,L,L,t), y=bez(0,up?-H:H,up?-H:H,0,t)*0.92; s+=P(M(L*0.06,0)+L_(x,y),'none',c2,2); }
+  return s;
+}
+function L_(x,y){return L(x,y);}
+function bivalve(o){
+  o=Object.assign({forma:'oval',c1:'#e9c99a',c2:'#a57a4b',cos:'#f7a9a3',label:'bivalve'},o||{});
+  var Lg=o.forma==='llarg'?150:o.forma==='ventall'?112:122, H=o.forma==='llarg'?20:o.forma==='ventall'?60:44, ribs=o.forma==='ventall'?8:4;
+  var tx=o.forma==='llarg'?24:40, ty=128;
+  var inner='<g transform="translate('+tx+' '+ty+')">'
+    +'<g data-part="valva">'+valva(Lg,H,false,o.c1,o.c2,ribs)+'</g>'
+    +P(M(8,-2)+Q(Lg/2,H*0.45,Lg-10,-2)+Q(Lg/2,-H*0.25,8,-2)+'Z',o.cos,INK,2)
+    +'<g transform="rotate(-26)" data-part="valva">'+valva(Lg,H,true,o.c1,o.c2,ribs)+'</g>'
+    +C(0,0,5,o.c2,INK,2)+'</g>';
+  return svg(inner,o.label);
+}
+function gastero(o){
+  o=Object.assign({conquilla:true,c1:'#f1c48e',c2:'#c0773f',c3:'#7d3f1b',mari:false,label:'gasteròpode'},o||{});
+  var s='';
+  var foot=M(22,160)+Q(16,150,32,146)+L(146,140)+Q(160,138,166,122)+Q(170,104,184,108)+Q(196,114,192,132)+Q(188,156,160,161)+'Z';
+  s+=P(M(176,112)+Q(170,90,160,72),'none',o.c3,4,' data-part="tentacle" data-ull="1"')+C(160,70,5.5,INK);
+  s+=P(M(186,112)+Q(188,90,194,76),'none',o.c3,4,' data-part="tentacle" data-ull="1"')+C(194,74,5.5,INK);
+  s+=P(M(180,126)+Q(170,128,164,136),'none',o.c3,3.5,' data-part="tentacle"');
+  s+=P(M(190,128)+Q(196,134,198,142),'none',o.c3,3.5,' data-part="tentacle"');
+  s+=P(foot,o.c1,INK,3);
+  if(o.mari){ for(var i=0;i<7;i++){var x=40+i*17;s+=P(M(x,146)+Q(x+4,124-(i%2)*8,x+10,146),o.c2,INK,2);} s+=C(70,152,4,'#ffd34d')+C(110,150,4,'#ffd34d')+C(140,148,3.5,'#ffd34d'); }
+  else if(!o.conquilla){ s+=P(M(70,144)+Q(100,112,140,140)+'Z',o.c2,INK,2.5); s+=C(110,132,5,o.c1,INK,1.5); }
+  if(o.conquilla){
+    s+='<g data-part="conquilla">'+C(92,104,44,o.c2,INK,3)+P(M(92,104)+' m-6 0 a6 6 0 1 1 12 0 a12 12 0 1 1 -24 0 a20 20 0 1 1 40 0 a30 30 0 1 1 -60 0','none',o.c3,4)+'</g>';
+    s+=E(76,82,10,6,'rgba(255,255,255,.35)','',0,'',-30);
+  }
+  return svg(s,o.label);
+}
+function pop(o){
+  o=Object.assign({c1:'#f08a5d',c2:'#c45a33',v:'#ffe2cf',label:'pop'},o||{});
+  var s='', ts='';
+  for(var i=0;i<8;i++){
+    var bx=66+i*9.7, by=102, ex=100+(i-3.5)*25, ey=170+(i%2)*14, w=(i%2?16:-16);
+    var c1x=bx+w*0.5, c1y=by+30, c2x=ex-w, c2y=ey-26;
+    ts+=P(M(bx,by)+Cu(c1x,c1y,c2x,c2y,ex,ey),'none',o.c1,10,' data-part="tentacle"');
+    for(var k=1;k<=3;k++){var t=0.3+k*0.18; ts+=C(bez(bx,c1x,c2x,ex,t),bez(by,c1y,c2y,ey,t),2.8,o.v,'',0,' data-part="ventosa"');}
+  }
+  s+=ts+E(100,68,40,44,o.c1,INK,3)+E(86,56,9,6,'rgba(255,255,255,.35)','',0)+C(86,80,6,'#fff',INK,2)+C(114,80,6,'#fff',INK,2)+C(87,81,2.8,INK)+C(115,81,2.8,INK);
+  return svg(s,o.label);
+}
+function sipia(){
+  var s='';
+  for(var i=0;i<8;i++){var bx=82+i*5,ex=70+i*8.5;s+=P(M(bx,140)+Q(bx,160,ex,176),'none','#c99b7a',6,' data-part="tentacle"');}
+  s+=P(M(88,140)+Q(70,170,58,190),'none','#c99b7a',3.5,' data-part="tentacle"')+P(M(112,140)+Q(130,170,142,190),'none','#c99b7a',3.5,' data-part="tentacle"');
+  s+=E(100,86,46,62,'#f3d7b8','#b57f55',6,' stroke-dasharray="4 5"')+E(100,86,38,56,'#e0b48c',INK,3);
+  for(var k=0;k<6;k++) s+=P(M(74,50+k*14)+Q(100,56+k*14,126,50+k*14),'none','#a8714a',2.5);
+  s+=C(86,128,6,'#fff',INK,2)+C(114,128,6,'#fff',INK,2)+C(86,129,2.6,INK)+C(114,129,2.6,INK);
+  return svg(s,'sípia');
+}
+function nautil(){
+  var s='';
+  for(var i=0;i<12;i++){var a=(150+i*6)*Math.PI/180;s+=P(M(64,128)+Q(40+Math.cos(a)*20,128+Math.sin(a)*30,22+Math.cos(a)*30,128+Math.sin(a)*40),'none','#e9b98f',3,' data-part="tentacle"');}
+  s+='<g data-part="conquilla">'+C(112,100,62,'#fff6ea',INK,3);
+  for(var k=0;k<7;k++){var b=(-80+k*26)*Math.PI/180;s+=P(M(112+Math.cos(b)*20,100+Math.sin(b)*20)+Q(112+Math.cos(b+0.3)*50,100+Math.sin(b+0.3)*50,112+Math.cos(b+0.2)*62,100+Math.sin(b+0.2)*62),'none','#c0602b',6);}
+  s+=P(M(112,100)+' m-8 0 a8 8 0 1 1 16 0 a16 16 0 1 1 -32 0 a28 28 0 1 1 56 0','none',INK,3)+'</g>';
+  s+=E(64,126,16,20,'#e9b98f',INK,3)+C(66,118,4,INK);
+  return svg(s,'nàutil');
+}
+function estrella(o){
+  o=Object.assign({c1:'#ff7a45',c2:'#ffd0a8',label:'estrella de mar'},o||{});
+  var s='';
+  for(var k=0;k<5;k++){
+    var a=(-90+72*k)*Math.PI/180, pa=a+Math.PI/2;
+    var bx1=100+Math.cos(pa)*20, by1=104+Math.sin(pa)*20, bx2=100-Math.cos(pa)*20, by2=104-Math.sin(pa)*20;
+    var tx=100+Math.cos(a)*86, ty=104+Math.sin(a)*86;
+    s+=P(M(bx1,by1)+Q(100+Math.cos(a)*50+Math.cos(pa)*12,104+Math.sin(a)*50+Math.sin(pa)*12,tx,ty)+Q(100+Math.cos(a)*50-Math.cos(pa)*12,104+Math.sin(a)*50-Math.sin(pa)*12,bx2,by2)+'Z',o.c1,INK,3,' data-part="brac"');
+  }
+  s+=C(100,104,22,o.c1);
+  for(k=0;k<5;k++){var b=(-90+72*k)*Math.PI/180;for(var j=1;j<=3;j++) s+=C(100+Math.cos(b)*(18+j*16),104+Math.sin(b)*(18+j*16),3.4-j*0.5,o.c2);}
+  s+=C(100,104,6,o.c2);
+  return svg(s,o.label);
+}
+function erico(){
+  var s='';
+  for(var k=0;k<30;k++){var a=k*12*Math.PI/180;s+=P(M(100+Math.cos(a)*36,112+Math.sin(a)*36)+L(100+Math.cos(a)*(70+(k%2)*10),112+Math.sin(a)*(70+(k%2)*10)),'none','#3c1f55',4,' data-part="espina"');}
+  s+=C(100,112,42,'#6d3a8f',INK,3)+C(100,112,30,'#7f4aa3');
+  for(k=0;k<10;k++){var b=k*36*Math.PI/180;s+=C(100+Math.cos(b)*22,112+Math.sin(b)*22,3,'#c9a6e0');}
+  return svg(s,'eriçó de mar');
+}
+function cogombre(){
+  var s=P(M(30,128)+Q(26,96,70,96)+L(150,92)+Q(184,92,182,118)+Q(180,144,148,142)+L(66,146)+Q(32,150,30,128)+'Z','#9a5a3a',INK,3);
+  for(var i=0;i<9;i++) s+=C(56+i*14,104+(i%2)*6,4.5,'#c98a5f',INK,1.5);
+  for(var k=0;k<6;k++){var a=(150+k*12)*Math.PI/180;s+=P(M(30,124)+Q(20+Math.cos(a)*6,124+Math.sin(a)*10,14+Math.cos(a)*14,124+Math.sin(a)*22),'none','#e0b08a',3);}
+  s+=P(M(40,140)+L(170,134),'none','#7a4128',2);
+  return svg(s,'cogombre de mar');
+}
+function ofiura(){
+  var s='';
+  for(var k=0;k<5;k++){
+    var a=(-90+72*k)*Math.PI/180, n=a+Math.PI/2, d=M(100,104);
+    for(var j=1;j<=4;j++){var r=j*20, ww=(j%2?1:-1)*10; d+=Q(100+Math.cos(a)*(r-10)+Math.cos(n)*ww,104+Math.sin(a)*(r-10)+Math.sin(n)*ww,100+Math.cos(a)*r,104+Math.sin(a)*r);}
+    s+=P(d,'none','#c76a9b',8,' data-part="brac"');
+  }
+  s+=C(100,104,18,'#e388b6',INK,3)+P(M(92,98)+L(108,98)+M(100,92)+L(100,112),'none','#a34a78',2);
+  return svg(s,'ofiura');
+}
+function clavellina(){
+  var s=P(M(40,186)+Q(100,160,160,186)+'Z','#b9a07a',INK,2.5)+P(M(100,176)+Q(96,160,100,140),'none','#7a4b8f',6);
+  for(var k=0;k<5;k++){
+    var a=(-160+k*35)*Math.PI/180;
+    var mx=100+Math.cos(a)*40, my=134+Math.sin(a)*40;
+    s+='<g data-part="brac">'+P(M(100,136)+Q(100+Math.cos(a)*20,130+Math.sin(a)*24,mx,my),'none','#c45ad0',5);
+    [-0.35,0.35].forEach(function(dd){var b=a+dd,ex=mx+Math.cos(b)*42,ey=my+Math.sin(b)*42;
+      s+=P(M(mx,my)+Q(mx+Math.cos(b)*20,my+Math.sin(b)*24,ex,ey),'none','#c45ad0',4);
+      for(var t=1;t<=4;t++){var px=mx+(ex-mx)*t/5,py=my+(ey-my)*t/5;s+=P(M(px,py)+L(px+Math.cos(b+1.4)*8,py+Math.sin(b+1.4)*8)+M(px,py)+L(px+Math.cos(b-1.4)*8,py+Math.sin(b-1.4)*8),'none','#e7a3ee',2);} });
+    s+='</g>';
+  }
+  s+=C(100,136,10,'#9b3fae',INK,2.5);
+  return svg(s,'clavellina de mar');
+}
+function anemone(){
+  var s='';
+  for(var k=0;k<14;k++){var a=(-170+k*12)*Math.PI/180;s+=P(M(100,96)+Q(100+Math.cos(a)*30,96+Math.sin(a)*46,100+Math.cos(a)*56,96+Math.sin(a)*50),'none','#ff8fb1',7);}
+  s+=P(M(66,180)+L(72,100)+Q(100,86,128,100)+L(134,180)+'Z','#e2537f',INK,3)+E(100,180,34,8,'#b23c62',INK,2);
+  return svg(s,'anemone');
+}
+function esponja(){
+  var s=P(M(50,184)+Q(40,110,62,60)+Q(76,40,100,46)+Q(130,40,140,70)+Q(160,120,150,184)+'Z','#f2c94c',INK,3)+E(100,58,22,8,'#b8901e',INK,2);
+  [[80,100,7],[118,96,6],[96,130,8],[70,150,6],[128,144,7],[104,166,5],[84,78,4],[124,122,4]].forEach(function(p){s+=C(p[0],p[1],p[2],'#c89b20');});
+  return svg(s,'esponja');
+}
+function percebe(){
+  var s='';
+  [[70,-14],[100,0],[130,14]].forEach(function(p){var x=p[0];
+    s+=P(M(x-10,190)+L(x-8,120)+Q(x,112,x+8,120)+L(x+10,190)+'Z','#6b4a3a',INK,2.5);
+    for(var k=0;k<5;k++) s+=C(x,180-k*14,2.2,'#8f6b55');
+    s+=P(M(x-14,124)+L(x-8,70)+L(x,58)+L(x+8,70)+L(x+14,124)+'Z','#f1eadf',INK,2.5)+P(M(x,58)+L(x,124)+M(x-8,70)+L(x-6,124)+M(x+8,70)+L(x+6,124),'none','#b8ab98',2);
+  });
+  return svg(s,'percebe');
+}
+function porquet(){
+  var s=P(M(100,40)+Q(56,44,52,104)+Q(56,164,100,168)+Q(144,164,148,104)+Q(144,44,100,40)+'Z','#8a8f99',INK,3);
+  for(var k=1;k<=7;k++){var y=44+k*16;s+=P(M(58,y)+Q(100,y+8,142,y),'none','#5d636d',3);}
+  s+=P(M(92,42)+Q(80,26,70,22),'none',INK,3)+P(M(108,42)+Q(120,26,130,22),'none',INK,3);
+  s+=E(84,70,10,6,'rgba(255,255,255,.3)','',0,'',-20);
+  return svg(s,'porquet de Sant Antoni');
+}
+var ICO_SG={
+  aracnids:function(){return artro({cos:'2',potes:8,antenes:0,c1:'#8a6a52',c2:'#4a3426',label:'aràcnid'});},
+  miriapodes:function(){return artro({cos:'seg',potes:'moltes',antenes:2,seg:12,c1:'#d07a34',c2:'#8a4314',label:'miriàpode'});},
+  crustacis:function(){return artro({cos:'2',potes:10,antenes:4,pinces:true,c1:'#f2804e',c2:'#c24c22',cua:true,abd:0.8,label:'crustaci'});},
+  insectes:function(){return artro({cos:'3',potes:6,antenes:2,ales:2,c1:'#7bc043',c2:'#3f7d1f',label:'insecte'});},
+  bivalves:function(){return bivalve({});},
+  gasteropodes:function(){return gastero({});},
+  cefalopodes:function(){return pop({});},
+  estrelles:function(){return estrella({});},
+  erissons:erico, cogombres:cogombre, ofiures:ofiura, clavellines:clavellina
+};
+var ICO_ANI={
+  tarantula:function(){return artro({cos:'2',potes:8,antenes:0,c1:'#5b3a29',c2:'#2e1d14',gruix:7,abd:1.05,label:'taràntula'});},
+  paparra:function(){return artro({cos:'2',potes:8,antenes:0,c1:'#9b4a2c',c2:'#5a2a18',abd:1.25,gruix:4,label:'paparra'});},
+  milpeus:function(){return artro({cos:'seg',potes:'moltes',antenes:2,seg:13,c1:'#3b2b25',c2:'#6a4a3a',cp:'#c08a5a',label:'milpeus'});},
+  centcames:function(){return artro({cos:'seg',potes:'moltes',antenes:2,seg:10,c1:'#e0904a',c2:'#b5602a',label:'centcames'});},
+  escolopendra:function(){return artro({cos:'seg',potes:'moltes',antenes:2,seg:12,c1:'#a23a22',c2:'#2a1a16',cp:'#ffc93c',label:'escolopendra'});},
+  llagosti:function(){return artro({cos:'2',potes:10,antenes:4,pinces:true,c1:'#ff9e7a',c2:'#e0603f',cua:true,abd:1.1,label:'llagostí'});},
+  cigala:function(){return artro({cos:'2',potes:10,antenes:4,pinces:true,c1:'#ffb59a',c2:'#ef7f62',cua:true,abd:1.05,label:'cigala'});},
+  crancriu:function(){return artro({cos:'2',potes:10,antenes:4,pinces:true,c1:'#7a2f22',c2:'#4e1c14',cua:true,abd:0.95,label:'cranc de riu'});},
+  percebe:percebe, porquet:porquet,
+  vespa:function(){return artro({cos:'3',potes:6,antenes:2,ales:4,c1:'#ffcf26',c2:'#2a2420',ratlles:true,label:'vespa'});},
+  pregadeu:function(){return artro({cos:'3',potes:6,antenes:2,ales:4,c1:'#9ad04f',c2:'#5a9a2a',abd:1.3,label:'pregadéu'});},
+  libellula:function(){return artro({cos:'3',potes:6,antenes:2,ales:4,c1:'#33b4d6',c2:'#1d6f8a',abd:1.8,label:'libèl·lula'});},
+  musclo:function(){return bivalve({c1:'#2f3b55',c2:'#6d7fa8',label:'musclo'});},
+  cloissa:function(){return bivalve({c1:'#e8dcc4',c2:'#a89474',label:'cloïssa'});},
+  rossellona:function(){return bivalve({forma:'ventall',c1:'#d8b48a',c2:'#7a5a3a',label:'rossellona'});},
+  navalla:function(){return bivalve({forma:'llarg',c1:'#c9b48c',c2:'#7c6a4a',label:'navalla'});},
+  petxina:function(){return bivalve({forma:'ventall',c1:'#f29a7a',c2:'#c45a3a',label:'petxina'});},
+  llimac:function(){return gastero({conquilla:false,c1:'#d98a4a',c2:'#b5652e',c3:'#7a3e18',label:'llimac'});},
+  cargoli:function(){return gastero({c1:'#cdb79a',c2:'#4a3a33',c3:'#2b211c',label:'cargolí'});},
+  llimacmari:function(){return gastero({conquilla:false,mari:true,c1:'#9b6ae0',c2:'#ff8a3d',c3:'#6a3fb0',label:'llimac marí'});},
+  sipia:sipia, nautil:nautil,
+  estrella:function(){return estrella({});}, erico:erico, cogombre:cogombre, ofiura:ofiura, clavellina:clavellina,
+  anemone:anemone, esponja:esponja
+};
+function iconaSG(sg){return ICO_SG[sg]();}
+function icona(aid){
+  var a=ANI[aid]; if(!a) return '';
+  if(a.ico!=='svg') return '<span class="emo'+(aid==='calamargegant'?' gegant':'')+'" role="img" aria-label="'+a.nom+'">'+a.ico+'</span>';
+  return ICO_ANI[aid]();
+}
+var EMOJI={}; ANIMALS.forEach(function(a){if(a.ico!=='svg') EMOJI[a.id]=a.ico;});
+
+root.INV={KEY:KEY,ROUND:ROUND,PARES:PARES,SG:SG,G:G,NOTES:NOTES,FETS:FETS,FET:FET,ANIMALS:ANIMALS,ANI:ANI,EXCLOS:EXCLOS,EMOJI:EMOJI,
+  esCert:esCert,noClarFals:noClarFals,clarFals:clarFals,frase:frase,textCert:textCert,paraules:paraules,
+  nouEstat:nouEstat,net:net,carrega:carrega,desa:desa,esborra:esborra,dominat:dominat,registra:registra,cromo:cromo,suma:suma,
+  fetsN:fetsN,fetsA:fetsA,animalsDe:animalsDe,medalla:medalla,medallesColor:medallesColor,rang:rang,RANGS:RANGS,disponible:disponible,aniDisponible:aniDisponible,
+  genCertFals:genCertFals,genQuiSoc:genQuiSoc,genOmple:genOmple,genClassifica:genClassifica,pistesDe:pistesDe,ronda:ronda,
+  REQ:REQ,REPTES:REPTES,TXT:TXT,classLab:classLab,faltaLab:faltaLab,repteOk:repteOk,
+  artro:artro,iconaSG:iconaSG,icona:icona,pareDe:pareDe,barreja:barreja};
+})(typeof window!=='undefined'?window:globalThis);
+/*LOGIC-END*/
+</script>
+<script>
+(function(){
+'use strict';
+var I=window.INV, G=I.G, FET=I.FET, ANI=I.ANI;
+function store(){try{return window.localStorage;}catch(e){return null;}}
+var S=I.carrega(store());
+function persist(){I.desa(store(),S);}
+function $(id){return document.getElementById(id);}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function cap(t){return t.charAt(0).toUpperCase()+t.slice(1);}
+function cls(g){return 'c-'+G[g].color;}
+var REP={artropodes:'insectes',molluscs:'gasteropodes',equinoderms:'estrelles'};
+var INTRUS={medusa:'un cnidari',anemone:'un cnidari',corall:'un cnidari',esponja:'un porífer',cuc:'un anèl·lid'};
+function iconaGrup(g){ if(g==='sense') return I.icona('medusa'); return I.iconaSG(REP[g]||g); }
+function stkSG(sg){return '<div class="stk hab-'+G[sg].hab+'">'+iconaGrup(sg)+'</div>';}
+function stkA(aid){var a=ANI[aid];return '<div class="stk hab-'+(a.hab||G[a.sg].hab)+'">'+I.icona(aid)+'</div>';}
+function mini(g){return '<span class="mi">'+iconaGrup(g)+'</span>';}
+function estrelles(n){var s='';for(var i=0;i<n;i++)s+='✦';return s;}
+
+/* ---------- so suau ---------- */
+var So=(function(){
+  var ctx=null;
+  function un(){ if(!ctx){var C=window.AudioContext||window.webkitAudioContext;if(C){try{ctx=new C();}catch(e){ctx=null;}}} if(ctx&&ctx.state==='suspended'){try{ctx.resume();}catch(e){}} }
+  function tone(f,t,d,v,type){ if(!ctx) return; try{ var o=ctx.createOscillator(),g=ctx.createGain(),s=ctx.currentTime+t; o.type=type||'sine'; o.frequency.value=f; g.gain.setValueAtTime(0.0001,s); g.gain.exponentialRampToValueAtTime(v,s+0.02); g.gain.exponentialRampToValueAtTime(0.0001,s+d); o.connect(g); g.connect(ctx.destination); o.start(s); o.stop(s+d+0.05);}catch(e){} }
+  function play(n){ if(!S.so) return; un(); if(!ctx) return;
+    if(n==='ok'){tone(660,0,.18,.1);tone(880,.1,.24,.1);}
+    else if(n==='oops'){tone(392,0,.28,.05,'triangle');}
+    else if(n==='tap'){tone(560,0,.06,.04);}
+    else if(n==='fi'){[523,659,784,1046].forEach(function(f,i){tone(f,i*.12,.32,.08);});}
+  }
+  return {play:play,un:un};
+})();
+
+/* ---------- pantalles ---------- */
+var SCREENS=['home','explora','fitxa','tria','play','end','album','ajustos','galeria'];
+function show(n){ SCREENS.forEach(function(k){$(k).hidden=k!==n;}); window.scrollTo(0,0); renderTop(); }
+function renderTop(){ var r=I.rang(S); $('t-stars').textContent='✦ '+S.estrelles; $('t-rank').textContent=r.ico+' '+r.nom; }
+$('brand').innerHTML='<span style="width:40px;height:40px;display:block">'+I.iconaSG('estrelles')+'</span><span>Expedició Invertebrats</span>';
+$('b-home').onclick=function(){So.play('tap');renderHome();show('home');};
+$('b-set').onclick=function(){So.play('tap');renderAjustos();show('ajustos');};
+function on(root,sel,fn){ Array.prototype.forEach.call(root.querySelectorAll(sel),function(el){el.addEventListener('click',function(ev){fn(el,ev);});}); }
+
+function medalHTML(sg){ var m=I.medalla(S,sg); return '<span class="medal m'+m+'" title="'+esc(G[sg].nom)+'">'+I.iconaSG(sg)+'</span>'; }
+function medalsRow(){ return '<div class="medals" aria-label="Medalles">'+I.SG.map(medalHTML).join('')+'</div>'; }
+
+/* ---------- inici ---------- */
+var MODES=[
+  {id:'explora',nom:'Explora',desc:"L'arbre dels grups, amb fitxes i exemples.",pic:'estrelles',h:'f'},
+  {id:'classifica',nom:'Classifica',desc:'A quina casa va cada animal?',pic:'ani:cranc',h:'m'},
+  {id:'quisoc',nom:'Qui soc?',desc:'Endevina el grup amb poques pistes.',pic:'aracnids',h:'t',q:true},
+  {id:'certfals',nom:'Cert o fals',desc:'Caça les frases trampa.',pic:'cefalopodes',h:'m'},
+  {id:'lab',nom:'Laboratori de bestioles',desc:'Construeix artròpodes peça a peça.',pic:'insectes',h:'t'},
+  {id:'omple',nom:"Omple l'esquema",desc:'Tria tots els trets d\'un grup, com a la prova.',pic:'gasteropodes',h:'t'}
+];
+function renderHome(){
+  var r=I.rang(S), nCromos=Object.keys(S.cromos).length;
+  var falta=r.seg!==null?(r.seg-r.n):0;
+  var h='<div class="hero"><h1>Expedició Invertebrats</h1>'
+   +'<p>Artròpodes, mol·luscs i equinoderms: els invertebrats amb protecció.</p>'
+   +'<div class="parade">'+I.SG.map(function(sg){return '<div class="stk hab-'+G[sg].hab+'">'+I.iconaSG(sg)+'</div>';}).join('')+'</div>'
+   +'<div class="rankbox"><span class="chip sun">'+r.ico+' '+r.nom+'</span><span class="chip">🏅 '+r.n+' de 12 medalles</span><span class="chip">🃏 '+nCromos+' de '+I.ANIMALS.length+' cromos</span></div>'
+   +(falta>0?'<p class="muted">Et falten '+falta+' medalles per pujar de rang.</p>':'<p class="muted">Ets Gran experta en invertebrats!</p>')
+   +medalsRow()+'</div>';
+  if(S.repas.length) h+='<p class="chip sun" style="justify-self:start">🔁 Tens '+S.repas.length+' característiques per repassar. Sortiran primer.</p>';
+  h+='<div class="modes">'+MODES.map(function(m){
+    var pic=m.pic.indexOf('ani:')===0?I.icona(m.pic.slice(4)):I.iconaSG(m.pic);
+    if(m.q) pic+='<span style="position:absolute;right:4px;bottom:0;font-size:2.4rem;font-weight:900;color:var(--sun-ink)">?</span>';
+    return '<button class="mode" data-mode="'+m.id+'"><span class="pic '+m.h+'">'+pic+'</span><span><b>'+m.nom+'</b><small>'+m.desc+'</small></span></button>';
+  }).join('')+'</div>';
+  h+='<div class="minirow"><button class="btn ghost" id="h-album">🃏 Àlbum de cromos i medalles</button></div>';
+  $('home').innerHTML=h;
+  on($('home'),'[data-mode]',function(el){So.un();So.play('tap');var m=el.getAttribute('data-mode');
+    if(m==='explora'){renderExplora();show('explora');}
+    else if(m==='classifica'){renderTria();show('tria');}
+    else start(m,{});
+  });
+  $('h-album').onclick=function(){So.play('tap');renderAlbum();show('album');};
+}
+
+/* ---------- explora ---------- */
+function renderExplora(){
+  var h='<h1>Explora</h1><p class="muted">Toca un grup per obrir-ne la fitxa.</p><div class="groups">';
+  I.PARES.forEach(function(p){
+    var pa=I.FETS.filter(function(f){return f.n==='A'&&I.esCert(f,p)&&I.PARES.indexOf(f.sg)>=0;});
+    h+='<section class="gbox '+cls(p)+'"><header>'+'<div style="width:64px;height:64px">'+stkSG(p)+'</div><h2>'+G[p].nom+'</h2></header>';
+    if(pa.length) h+='<ul class="pfacts">'+pa.map(function(f){return '<li><span class="star-a">★</span> '+esc(f.curt)+'</li>';}).join('')+'</ul>';
+    h+='<div class="subs">'+G[p].fills.map(function(sg){var m=I.medalla(S,sg);
+      return '<button class="sub" data-sg="'+sg+'">'+stkSG(sg)+'<span>'+G[sg].nom+'</span><span class="badge">'+(m===2?'🌟':m===1?'🏅':'')+'</span></button>';}).join('')+'</div></section>';
+  });
+  h+='<section class="gbox c-sen"><header><div style="width:64px;height:64px">'+stkSG('sense')+'</div><h2>Sense protecció</h2></header>'
+    +'<p>Al quadre de classe són els cnidaris, els porífers i els anèl·lids. No entren a la prova, però surten a Classifica per fer de trampa.</p>'
+    +'<div class="anis">'+I.ANIMALS.filter(function(a){return a.sg==='sense';}).map(function(a){return '<div class="ani">'+stkA(a.id)+'<span>'+a.nom+'</span><span class="note">'+INTRUS[a.id].replace('un ','')+'</span></div>';}).join('')+'</div></section>';
+  h+='</div>';
+  $('explora').innerHTML=h;
+  on($('explora'),'[data-sg]',function(el){So.play('tap');renderFitxa(el.getAttribute('data-sg'));show('fitxa');});
+}
+function renderFitxa(sg){
+  var p=G[sg].pare, m=I.medalla(S,sg);
+  var estat=m===2?'🌟 Medalla brillant':m===1?'🏅 Medalla de color':'Medalla per guanyar: domina les característiques del teu esquema.';
+  var h='<div class="row"><button class="btn ghost" id="f-back">← Explora</button></div>'
+   +'<div class="fitxa '+cls(sg)+'"><div class="fhead">'+stkSG(sg)+'<div class="stack" style="gap:8px"><span class="gtag">'+G[p].nom+'</span><h1>'+G[sg].nom+'</h1><p class="muted">'+estat+'</p></div></div>'
+   +'<div class="stack" style="gap:10px"><h2>Al teu esquema</h2><ul class="flist">'+I.fetsN(sg).map(function(f){var d=I.dominat(S,f.id);return '<li class="'+(d?'dom':'')+'"><span class="tick">'+(d?'✦':'·')+'</span>'+esc(f.curt)+'</li>';}).join('')+'</ul>'
+   +(I.NOTES[sg]?'<p class="note">'+esc(I.NOTES[sg])+'</p>':'')+'</div>';
+  var A=I.fetsA(sg);
+  if(A.length) h+='<div class="stack" style="gap:10px"><h2><span class="star-a">★</span> Per saber-ne més</h2><ul class="flist plus">'+A.map(function(f){var d=I.dominat(S,f.id);return '<li class="'+(d?'dom':'')+'"><span class="tick">'+(d?'✦':'★')+'</span>'+esc(f.curt)+'</li>';}).join('')+'</ul>'
+     +(m===0?'<p class="note">Aquestes sortiran als jocs quan tinguis la medalla de color.</p>':'')+'</div>';
+  h+='<div class="stack" style="gap:10px"><h2>Exemples</h2><div class="anis">'+I.animalsDe(sg).map(function(a){var t=!!S.cromos[a.id];
+     return '<div class="ani">'+stkA(a.id)+'<span>'+a.nom+(a.n==='A'?' <span class="star-a">★</span>':'')+'</span>'+(t?'<span class="note">🃏 al teu àlbum</span>':'')+'</div>';}).join('')+'</div></div>';
+  h+='<div class="row"><button class="btn primary" id="f-omple">Omple l\'esquema '+esc(G[sg].de)+'</button></div></div>';
+  $('fitxa').innerHTML=h;
+  $('f-back').onclick=function(){So.play('tap');renderExplora();show('explora');};
+  $('f-omple').onclick=function(){So.un();start('omple',{sg:sg});};
+}
+
+/* ---------- tria nivell ---------- */
+function renderTria(){
+  $('tria').innerHTML='<h1>Classifica</h1><p class="muted">Tria el nivell.</p><div class="modes">'
+   +'<button class="mode" data-n="1"><span class="pic m">'+I.icona('medusa')+'</span><span><b>Nivell 1: grans grups</b><small>Artròpode, mol·lusc, equinoderm… o sense protecció?</small></span></button>'
+   +'<button class="mode" data-n="2"><span class="pic t">'+I.iconaSG('crustacis')+'</span><span><b>Nivell 2: subgrups</b><small>Aràcnid, insecte, bivalve, eriçó…?</small></span></button></div>';
+  on($('tria'),'[data-n]',function(el){So.un();start('classifica',{nivell:Number(el.getAttribute('data-n'))});});
+}
+
+/* ---------- ronda ---------- */
+var R=null;
+var OK_MSG=['Molt bé!','Exacte!','Genial!','Ho has clavat!','Bravo, naturalista!','Perfecte!'];
+var OOPS_MSG=['Gairebé! Mira:','Quasi! Fixa\'t:','Bona prova! Mira:'];
+function pickMsg(a){return a[Math.floor(Math.random()*a.length)];}
+function start(mode,opts){
+  var qs;
+  if(mode==='omple'&&opts.sg){ qs=I.ronda('omple',S,Math.random); qs=[I.genOmple(opts.sg,S,Math.random)].concat(qs.filter(function(q){return q.sg!==opts.sg;})).slice(0,I.ROUND); }
+  else qs=I.ronda(mode,S,Math.random,opts);
+  R={mode:mode,opts:opts,qs:qs,i:0,est:0,ratxa:0,millor:0,res:[],cromos:[],repassar:[],medAbans:I.SG.map(function(g){return I.medalla(S,g);})};
+  show('play'); renderQ();
+}
+function pipsHTML(){ return R.qs.map(function(q,i){var c=i<R.res.length?(R.res[i]?'ok':'ko'):(i===R.i?'now':'');return '<span class="pip '+c+'"></span>';}).join(''); }
+function renderQ(){
+  $('play').innerHTML='<div class="playhead"><div class="pips" id="pips">'+pipsHTML()+'</div><span class="ratxa" id="ratxa">🔥 Ratxa '+R.ratxa+'</span></div><div id="qbody" class="stack"></div><div id="fb" hidden></div>';
+  var q=R.qs[R.i];
+  ({classifica:qClassifica,quisoc:qQuiSoc,certfals:qCertFals,omple:qOmple,lab:qLab})[q.tipus](q);
+}
+function noteRep(t){ if(R.repassar.indexOf(t)<0) R.repassar.push(t); }
+function resol(ok,gain,html){
+  var bonus=false;
+  if(ok){ R.ratxa++; if(R.ratxa>R.millor) R.millor=R.ratxa; if(R.ratxa%3===0){gain+=1;bonus=true;} } else R.ratxa=0;
+  I.suma(S,gain); R.est+=gain; R.res.push(ok);
+  if(R.millor>S.millorRatxa) S.millorRatxa=R.millor;
+  persist(); renderTop(); So.play(ok?'ok':'oops');
+  $('pips').innerHTML=pipsHTML(); $('ratxa').textContent='🔥 Ratxa '+R.ratxa;
+  var last=R.i===R.qs.length-1;
+  var fb=$('fb'); fb.className='fb'+(ok?'':' oops'); fb.hidden=false;
+  fb.innerHTML=html+(gain>0?'<p class="gain">+'+gain+' ✦'+(bonus?' · ratxa de '+R.ratxa+'!':'')+'</p>':'')
+    +'<div class="row"><button class="btn primary" id="b-next">'+(last?'Acaba la ronda 🏁':'Següent ➜')+'</button></div>';
+  $('b-next').onclick=function(){So.play('tap');R.i++; if(R.i>=R.qs.length) fi(); else renderQ();};
+  setTimeout(function(){ try{fb.scrollIntoView({behavior:'smooth',block:'nearest'});}catch(e){} },30);
+}
+function disableAll(sel){Array.prototype.forEach.call($('qbody').querySelectorAll(sel),function(b){b.disabled=true;});}
+function traitsHTML(sg){return '<ul class="traits '+cls(sg)+'">'+I.fetsN(sg).map(function(f){return '<li>'+esc(f.curt)+'</li>';}).join('')+'</ul>';}
+
+/* classifica */
+function optBtn(g){return '<button class="opt '+cls(g)+'" data-v="'+g+'">'+mini(g)+'<span>'+G[g].nom+'</span></button>';}
+function qClassifica(q){
+  var a=ANI[q.animal];
+  var h='<div class="card stack"><p class="qtitle">'+(q.nivell===1?'A quin grup pertany?':'A quin subgrup pertany?')+'</p><div class="bigani">'+stkA(a.id)+'<div class="name">'+a.nom+'</div></div></div>';
+  if(q.nivell===1) h+='<div class="opts">'+q.opcions.map(optBtn).join('')+'</div>';
+  else h+=I.PARES.map(function(p){return '<div class="grp-row '+cls(p)+'"><h3><span class="gtag">'+G[p].nom+'</span></h3><div class="opts l2">'+G[p].fills.map(optBtn).join('')+'</div></div>';}).join('');
+  $('qbody').innerHTML=h;
+  on($('qbody'),'[data-v]',function(el){
+    var v=el.getAttribute('data-v'), ok=v===q.correcte;
+    disableAll('[data-v]');
+    $('qbody').querySelector('[data-v="'+q.correcte+'"]').classList.add('is-ok');
+    if(!ok) el.classList.add('is-ko');
+    var nou=I.cromo(S,a.id,ok);
+    if(nou) R.cromos.push(a.id);
+    var qui=a.sg==='sense'?cap(a.amb)+' és '+INTRUS[a.id]+', un invertebrat sense protecció.':cap(a.amb)+' és '+G[a.sg].un+(q.nivell===1?'.':', '+G[G[a.sg].pare].un+'.');
+    var nota=a.nota?'<p class="why">'+esc(a.nota)+'</p>':'';
+    if(ok) resol(true,1,'<p class="msg">'+pickMsg(OK_MSG)+'</p><p class="why">'+esc(qui)+'</p>'+nota+(nou?'<p class="why">🃏 Cromo nou per a l\'àlbum!</p>':''));
+    else{
+      noteRep(a.nom+' → '+(a.sg==='sense'?'sense protecció':G[a.sg].nom));
+      var sg=a.sg;
+      resol(false,0,'<p class="msg">'+pickMsg(OOPS_MSG)+'</p><div class="teach">'+stkSG(sg==='sense'?'sense':sg)+'<div class="stack" style="gap:8px;flex:1;min-width:12rem"><p class="why"><b>'+esc(qui)+'</b></p>'+(a.nota?nota:(sg!=='sense'?traitsHTML(sg):''))+'</div></div>');
+    }
+  });
+}
+
+/* qui soc */
+function qQuiSoc(q){
+  var shown=1, n=q.pistes.length, msg='';
+  function draw(){
+    var pot=Math.max(1,4-shown);
+    var h='<div class="card stack"><p class="qtitle">Soc un grup d\'invertebrats amb protecció. Qui soc?</p><div class="clues">'
+      +q.pistes.slice(0,shown).map(function(id,i){return '<div class="clue"><span class="n">'+(i+1)+'</span>'+esc(FET[id].curt)+'</div>';}).join('')+'</div>'
+      +'<div class="row">'+(shown<n?'<button class="btn ghost" id="qs-more">🔎 Una altra pista</button>':'')+'<span class="potential">Si l\'encertes ara: '+estrelles(pot)+'</span></div>'
+      +(msg?'<p class="why" id="qs-msg">'+msg+'</p>':'')+'</div>'
+      +'<div class="opts">'+q.opcions.map(function(g){return '<button class="opt '+cls(g)+(q.wrong&&q.wrong.indexOf(g)>=0?' is-ko':'')+'" data-v="'+g+'"'+(q.wrong&&q.wrong.indexOf(g)>=0?' disabled':'')+'>'+mini(g)+'<span>'+G[g].nom+'</span></button>';}).join('')+'</div>';
+    $('qbody').innerHTML=h;
+    if($('qs-more')) $('qs-more').onclick=function(){So.play('tap');shown++;msg='';draw();};
+    on($('qbody'),'[data-v]',function(el){ if(el.disabled) return; pickOpt(el.getAttribute('data-v')); });
+  }
+  q.wrong=[];
+  function pickOpt(v){
+    var vist=q.pistes.slice(0,shown);
+    if(v===q.sg){
+      var net=!q.fallat;
+      if(net) vist.forEach(function(id){I.registra(S,id,true);});
+      disableAll('[data-v]'); $('qbody').querySelector('[data-v="'+v+'"]').classList.add('is-ok');
+      resol(net,net?Math.max(1,4-shown):0,'<p class="msg">'+(net?pickMsg(OK_MSG):'Ara sí!')+' Són '+esc(G[v].art.toLowerCase())+'!</p>'+traitsHTML(v));
+      return;
+    }
+    q.wrong.push(v);
+    var exc=q.pistes.filter(function(id){return I.clarFals(FET[id],v);});
+    var excVist=exc.filter(function(id){return vist.indexOf(id)>=0;});
+    if(excVist.length) q.fallat=true;
+    excVist.forEach(function(id){I.registra(S,id,false);noteRep(FET[id].curt+' → '+G[q.sg].nom);});
+    if(shown<n){
+      msg=excVist.length? 'Gairebé! '+esc(G[v].art)+' no encaixen amb «'+esc(FET[excVist[0]].curt)+'». Aquí tens una altra pista.'
+                        : 'Bona idea! '+esc(G[v].art)+' també encaixen amb aquestes pistes. Mira la següent.';
+      shown++; draw();
+    } else {
+      exc.forEach(function(id){I.registra(S,id,false);noteRep(FET[id].curt+' → '+G[q.sg].nom);});
+      disableAll('[data-v]'); $('qbody').querySelector('[data-v="'+q.sg+'"]').classList.add('is-ok');
+      resol(false,0,'<p class="msg">'+pickMsg(OOPS_MSG)+'</p><div class="teach">'+stkSG(q.sg)+'<div class="stack" style="gap:8px;flex:1;min-width:12rem"><p class="why"><b>Eren '+esc(G[q.sg].art.toLowerCase())+'.</b>'+(exc.length?' '+esc(G[v].art)+' no tenen «'+esc(FET[exc[0]].curt)+'».':'')+'</p>'+traitsHTML(q.sg)+'</div></div>');
+    }
+  }
+  draw();
+}
+
+/* cert o fals */
+function qCertFals(q){
+  var f=FET[q.fet], ig=q.subj||f.sg;
+  $('qbody').innerHTML='<div class="card stack"><p class="qtitle">Cert o fals?</p><div class="bigani">'+stkSG(ig)+'<p class="stmt">'+esc(q.text)+'</p></div></div>'
+    +'<div class="tf"><button class="opt yes" data-v="cert">✔ Cert</button><button class="opt no" data-v="fals">✘ Fals</button></div>';
+  on($('qbody'),'[data-v]',function(el){
+    var deia=el.getAttribute('data-v')==='cert', ok=deia===q.cert;
+    disableAll('[data-v]'); el.classList.add(ok?'is-ok':'is-ko');
+    I.registra(S,f.id,ok);
+    var expl=q.cert?'<p class="why">És cert: '+esc(q.text)+'</p>':'<p class="why">És fals. 👉 <b>'+esc(q.correccio)+'</b></p>';
+    if(ok) resol(true,1,'<p class="msg">'+(q.cert?pickMsg(OK_MSG):'Ben vist! Era una trampa.')+'</p>'+(q.cert?'':expl));
+    else { noteRep(f.curt+' → '+f.g.map(function(g){return G[g].nom;}).join(' i ')); resol(false,0,'<p class="msg">'+pickMsg(OOPS_MSG)+'</p>'+expl); }
+  });
+}
+
+/* omple l'esquema */
+function qOmple(q){
+  var sel={}, nCert=q.cartes.filter(function(c){return c.cert;}).length;
+  $('qbody').innerHTML='<div class="card stack '+cls(q.sg)+'"><div class="bigani">'+stkSG(q.sg)+'<div class="stack" style="gap:6px"><span class="gtag">'+G[G[q.sg].pare].nom+'</span><p class="name">'+G[q.sg].nom+'</p></div></div>'
+    +'<p class="qtitle">Toca totes les característiques '+esc(G[q.sg].de)+'. N\'hi ha '+nCert+'.</p></div>'
+    +'<div class="cards8 '+cls(q.sg)+'">'+q.cartes.map(function(c,i){return '<button class="tcard" data-i="'+i+'" aria-pressed="false"><span class="box"></span><span>'+esc(c.text)+'</span></button>';}).join('')+'</div>'
+    +'<div class="row"><button class="btn primary" id="om-ok" disabled>Comprova ✔</button></div>';
+  on($('qbody'),'[data-i]',function(el){ if(el.disabled) return; var i=el.getAttribute('data-i'); sel[i]=!sel[i]; el.setAttribute('aria-pressed',sel[i]?'true':'false'); el.querySelector('.box').textContent=sel[i]?'✓':''; So.play('tap');
+    $('om-ok').disabled=!Object.keys(sel).some(function(k){return sel[k];}); });
+  $('om-ok').onclick=function(){
+    var bons=0, perfect=true, sobren=q.cartes.filter(function(c,i){return !c.cert&&sel[i];}).length;
+    q.cartes.forEach(function(c,i){
+      var el=$('qbody').querySelector('[data-i="'+i+'"]'), s=!!sel[i]; el.disabled=true;
+      if(c.cert){ if(!s||sobren===0) I.registra(S,c.fet,s); if(s){bons++;el.classList.add('r-ok');} else {perfect=false;el.classList.add('r-miss');el.insertAdjacentHTML('beforeend','<span class="who">T\'has deixat aquesta</span>');noteRep(c.text+' → '+G[q.sg].nom);} }
+      else if(s){ perfect=false; el.classList.add('r-wrong'); el.querySelector('.box').textContent='✗'; var f=FET[c.fet]; el.insertAdjacentHTML('beforeend','<span class="who">És '+f.fulles.map(function(g){return G[g].de;}).join(' i ')+'</span>'); }
+    });
+    $('om-ok').disabled=true;
+    resol(perfect,Math.max(0,bons-sobren)+(perfect?1:0),perfect?'<p class="msg">Perfecte! Esquema complet.</p>':'<p class="msg">'+pickMsg(OOPS_MSG)+'</p><p class="why">Tens '+bons+' de '+nCert+(sobren?' i '+sobren+' de més':'')+'. Mira les targetes marcades.</p>');
+  };
+}
+
+/* laboratori */
+var LAB_OPC=[['cos','Cos',[['2','2 parts'],['3','3 parts'],['seg','Segments']]],['potes','Potes',[[6,'6'],[8,'8'],[10,'10'],['moltes','Moltes']]],['antenes','Antenes',[[0,'0'],[2,'2'],[4,'4']]],['ales','Ales',[[0,'0'],[2,'2'],[4,'4']]],['pinces','Pinces',[[false,'No'],[true,'Sí']]]];
+function qLab(q){
+  var rp=q.repte, a=ANI[rp.animal], cfg={cos:'2',potes:6,antenes:2,ales:0,pinces:false}, intents=0, fet=false, msg='';
+  function draw(){
+    var h='<div class="card stack c-art compact"><p class="qtitle">Repte: fes '+esc(G[rp.sg].un)+'</p><div class="bigani">'+stkA(a.id)+'<div><p class="name">'+a.nom+'</p><p class="muted">Construeix-lo amb les peces.</p></div></div></div>'
+     +'<div class="lab"><div class="labview hab-'+G[rp.sg].hab+'" id="lab-view">'+I.artro(Object.assign({c1:'#9ccf6a',c2:'#4f8a2e'},cfg,{label:'la teva bestiola'}))+'</div><div class="stack">'
+     +LAB_OPC.map(function(o){return '<div class="ctrl"><b>'+o[1]+'</b><div class="seg">'+o[2].map(function(v){return '<button data-k="'+o[0]+'" data-v="'+String(v[0])+'" aria-pressed="'+(cfg[o[0]]===v[0])+'">'+v[1]+'</button>';}).join('')+'</div></div>';}).join('')
+     +'<div class="row"><button class="btn primary" id="lab-ok">Comprova ✔</button>'+(intents>=3?'<button class="btn ghost" id="lab-show">Mostra-m\'ho</button>':'')+'</div>'
+     +(msg?'<p class="why" id="lab-msg">'+msg+'</p>':'')+'</div></div>';
+    $('qbody').innerHTML=h;
+    on($('qbody'),'[data-k]',function(el){ if(fet) return; var k=el.getAttribute('data-k'), raw=el.getAttribute('data-v');
+      var v=k==='cos'?raw:raw==='true'?true:raw==='false'?false:(/^\d+$/.test(raw)?Number(raw):raw); cfg[k]=v; So.play('tap'); msg=''; draw(); });
+    $('lab-ok').onclick=comprova;
+    if($('lab-show')) $('lab-show').onclick=function(){ cfg=Object.assign({ales:0,pinces:false},I.REQ[rp.sg],rp.extra); fet=true; draw(); disableAll('button');
+      resol(false,0,'<p class="msg">Mira com és '+esc(a.amb)+':</p>'+traitsHTML(rp.sg)); noteRep(a.nom+' → '+G[rp.sg].nom); };
+  }
+  function comprova(){
+    if(fet) return;
+    var k=I.classLab(cfg);
+    if(I.repteOk(cfg,rp)){ fet=true; disableAll('button');
+      resol(intents===0,intents===0?2:1,'<p class="msg">'+pickMsg(OK_MSG)+'</p><p class="why">És '+esc(G[rp.sg].un)+', com '+esc(a.amb)+'.</p>'+traitsHTML(rp.sg)); return; }
+    intents++; So.play('oops');
+    if(k===rp.sg) msg='Gairebé! És '+esc(G[k].un)+'. '+esc(rp.pista);
+    else if(k) msg='Has fet '+esc(G[k].un)+'! Però volíem '+esc(G[rp.sg].un)+'. Li cal: '+esc(I.faltaLab(cfg,rp).join(', '))+'.';
+    else msg='Has inventat una bestiola nova! Per fer '+esc(G[rp.sg].un)+' li cal: '+esc(I.faltaLab(cfg,rp).join(', '))+'.';
+    if(intents===1){ R.ratxa=0; $('ratxa').textContent='🔥 Ratxa 0'; }
+    draw();
+  }
+  draw();
+}
+
+/* ---------- final ---------- */
+function confetti(){
+  var box=$('confetti'), e=['🦋','🐞','🐙','🦀','🐌','🐝','🦑','🦐'], h='';
+  for(var i=0;i<22;i++) h+='<span style="left:'+(Math.random()*96)+'%;animation-delay:'+(Math.random()*0.8)+'s">'+e[i%e.length]+'</span>';
+  box.innerHTML=h; setTimeout(function(){box.innerHTML='';},3400);
+}
+function fi(){
+  S.rondes++; persist(); So.play('fi'); confetti();
+  var encerts=R.res.filter(Boolean).length;
+  var noves=I.SG.filter(function(g,i){return I.medalla(S,g)>R.medAbans[i];});
+  var mode=R.mode, opts=R.opts;
+  var h='<div class="card endbig"><h1>Ronda acabada!</h1><p class="num">+'+R.est+' ✦</p><p>Encerts: '+encerts+' de '+R.qs.length+' · Ratxa més llarga: '+R.millor+'</p><p class="chip sun">'+I.rang(S).ico+' '+I.rang(S).nom+'</p></div>';
+  if(noves.length) h+='<div class="card stack"><h2>🏅 Medalla nova!</h2><div class="anis">'+noves.map(function(g){return '<div class="ani">'+medalHTML(g).replace('class="medal','style="width:84px;height:84px" class="medal')+'<span>'+G[g].nom+'</span></div>';}).join('')+'</div></div>';
+  if(R.cromos.length) h+='<div class="card stack"><h2>🃏 Cromos nous</h2><div class="anis">'+R.cromos.map(function(id){return '<div class="ani">'+stkA(id)+'<span>'+ANI[id].nom+'</span></div>';}).join('')+'</div></div>';
+  if(R.repassar.length) h+='<div class="card stack"><h2>🔁 Què repassar</h2><ul class="flist">'+R.repassar.map(function(t){return '<li><span class="tick">🔁</span>'+esc(t)+'</li>';}).join('')+'</ul><p class="note">Ho tornaràs a trobar a la ronda següent.</p></div>';
+  h+='<div class="row"><button class="btn primary" id="e-again">Una altra 🔄</button><button class="btn ghost" id="e-home">🏠 Inici</button></div>';
+  $('end').innerHTML=h; show('end');
+  $('e-again').onclick=function(){So.play('tap');start(mode,mode==='omple'?{}:opts);};
+  $('e-home').onclick=function(){So.play('tap');renderHome();show('home');};
+}
+
+/* ---------- àlbum ---------- */
+function renderAlbum(){
+  var r=I.rang(S);
+  var h='<h1>Àlbum</h1><div class="card stack"><div class="rankbox"><span class="chip sun">'+r.ico+' '+r.nom+'</span><span class="chip">🏅 '+r.n+' de 12</span></div>'
+   +'<p class="muted">Medalla de color: domina totes les característiques del teu esquema (2 encerts seguits). Brillant: també les ★ (i els cromos ★ del grup, si n\'hi ha).</p>'
+   +'<div class="anis">'+I.SG.map(function(g){var m=I.medalla(S,g);return '<div class="ani">'+medalHTML(g).replace('class="medal','style="width:84px;height:84px" class="medal')+'<span>'+G[g].nom+'</span><span class="note">'+(m===2?'Brillant':m===1?'Color':'Silueta')+'</span></div>';}).join('')+'</div>'
+   +'<p class="note">Rangs: Curiosa (0), Exploradora (3), Naturalista (6), Científica (9), Gran experta (12 medalles).</p></div>';
+  I.PARES.concat(['sense']).forEach(function(p){
+    var llista=p==='sense'?I.ANIMALS.filter(function(a){return a.sg==='sense';}):I.ANIMALS.filter(function(a){return G[a.sg].pare===p;});
+    var t=llista.filter(function(a){return S.cromos[a.id];}).length;
+    h+='<section class="gbox '+cls(p)+'"><header><h2>'+G[p].nom+'</h2><span class="chip">'+t+' de '+llista.length+'</span></header><div class="anis">'
+      +llista.map(function(a){var has=!!S.cromos[a.id];return '<div class="ani'+(has?'':' lock')+'">'+stkA(a.id)+'<span>'+(has?a.nom:'???')+'</span></div>';}).join('')+'</div></section>';
+  });
+  h+='<p class="note">Els cromos es guanyen a Classifica quan l\'animal va a la seva casa.</p>';
+  $('album').innerHTML=h;
+}
+
+/* ---------- ajustos i galeria ---------- */
+function renderAjustos(){
+  $('ajustos').innerHTML='<h1>Ajustos</h1>'
+   +'<div class="card stack"><div class="toggle"><b>So suau</b><button class="btn ghost" id="a-so">'+(S.so?'🔊 Activat':'🔇 Desactivat')+'</button></div>'
+   +'<div class="toggle"><b>Totes les icones</b><button class="btn ghost" id="a-gal">🖼️ Galeria</button></div>'
+   +'<div class="toggle"><b>Esborrar el progrés</b><button class="btn ghost" id="a-del">🗑️ Començar de zero</button></div></div>'
+   +'<div class="card stack"><h2>Sobre el joc</h2><p>Tot el contingut surt de l\'esquema de classe, del quadre de característiques i del llibre (pàgines 33 a 49).</p>'
+   +'<p>Les característiques marcades amb ★ són d\'ampliació: surten quan ja domines les del teu esquema.</p>'
+   +'<ul class="pfacts">'+Object.keys(I.NOTES).map(function(k){return '<li>'+esc(I.NOTES[k])+'</li>';}).join('')+'</ul></div>';
+  $('a-so').onclick=function(){S.so=!S.so;persist();So.un();So.play('tap');renderAjustos();};
+  $('a-gal').onclick=function(){renderGaleria();show('galeria');};
+  $('a-del').onclick=function(){
+    var m=$('modal'); m.hidden=false;
+    m.innerHTML='<div class="card" role="dialog" aria-modal="true" aria-labelledby="m-h"><h2 id="m-h">Vols esborrar tot el progrés?</h2><p>Perdràs les estrelles, els cromos i les medalles.</p><div class="row"><button class="btn primary" id="m-no">No, deixa-ho</button><button class="btn ghost" id="m-si">Sí, esborra</button></div></div>';
+    $('m-no').onclick=function(){m.hidden=true;};
+    $('m-si').onclick=function(){var so=S.so;S=I.esborra(store());S.so=so;persist();m.hidden=true;renderTop();renderHome();show('home');};
+  };
+}
+function renderGaleria(){
+  var h='<div class="row"><button class="btn ghost" id="g-back">← Ajustos</button></div><h1>Galeria</h1><h2>Els 12 grups</h2><div class="gal">'
+    +I.SG.map(function(g){return '<div class="ani">'+stkSG(g)+'<span>'+G[g].nom+'</span></div>';}).join('')+'</div><h2>Tots els animals</h2><div class="gal">'
+    +I.ANIMALS.map(function(a){return '<div class="ani">'+stkA(a.id)+'<span>'+a.nom+'</span></div>';}).join('')+'</div>';
+  $('galeria').innerHTML=h;
+  $('g-back').onclick=function(){renderAjustos();show('ajustos');};
+}
+
+renderHome(); show('home');
+})();
+</script>
+
+</html>
